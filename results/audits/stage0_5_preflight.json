@@ -1,0 +1,232 @@
+{
+  "schema_version": "3.0",
+  "stage": "00b_stage0_5_preflight",
+  "generated_at_utc": "2026-12-31T05:50:43.600474+00:00",
+  "seed": 42,
+  "python_version": "3.12.16",
+  "r_version": "R version 4.4.3 (2025-02-28)",
+  "manifest_total_files": 11,
+  "manifest_total_bytes": 12418494,
+  "peak_rss_gib": 0.123,
+  "ram_budget_gib": 10.0,
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "baxter_glne007": {
+    "metadata_rows": 490,
+    "metadata_cols": 27,
+    "metadata_raw_cr_count": 490,
+    "metadata_raw_lf_count": 0,
+    "taxonomy_rows": 9467,
+    "sra_map_rows": 544,
+    "raw_shared": {
+      "file": "glne007.final.an.unique_list.shared",
+      "n_samples": 490,
+      "n_otus": 9467,
+      "dropped_trailing_empty_cols": 1,
+      "n_nan": 0,
+      "total_reads": 20942433,
+      "min_lib_size": 10530,
+      "median_lib_size": 32510.0,
+      "max_lib_size": 430213,
+      "all_finite": true,
+      "all_nonnegative": true,
+      "all_integer": true
+    },
+    "subsampled_shared": {
+      "file": "glne007.final.an.unique_list.0.03.subsample.0.03.filter.shared",
+      "n_samples": 490,
+      "n_otus": 335,
+      "dropped_trailing_empty_cols": 1,
+      "n_nan": 0,
+      "total_reads": 4713021,
+      "min_lib_size": 6344,
+      "median_lib_size": 9769.5,
+      "max_lib_size": 9988,
+      "all_finite": true,
+      "all_nonnegative": true,
+      "all_integer": true
+    }
+  },
+  "davis_oral": {
+    "tsv_check": {
+      "cohort": "davis_oral",
+      "n_samples": 767,
+      "n_taxa": 2420,
+      "total_reads": 18285750,
+      "min_lib_size": 193,
+      "median_lib_size": 24136.0,
+      "max_lib_size": 60899,
+      "all_integer": true,
+      "all_nonnegative": true
+    },
+    "rdata_summary": {
+      "prefix": "davis_oral",
+      "chosen_object": "ps",
+      "all_objects": {
+        "ps": {
+          "name": "ps",
+          "class": "phyloseq",
+          "nsamples": 767,
+          "ntaxa": 2420
+        }
+      },
+      "taxa_are_rows_original": false,
+      "n_samples": 767,
+      "n_taxa": 2420,
+      "total_reads": 18285750,
+      "min_lib_size": 193,
+      "median_lib_size": 24136,
+      "max_lib_size": 60899,
+      "min_value": 0,
+      "all_finite": true,
+      "all_integer": true,
+      "taxa_renamed_from_sequence": false,
+      "taxonomy_ranks": [
+        "Kingdom",
+        "Phylum",
+        "Class",
+        "Order",
+        "Family",
+        "Genus"
+      ],
+      "metadata_columns": [
+        "X.SampleID",
+        "BarcodeSequence",
+        "LinkerPrimerSequenceReverse_806rB",
+        "PlateNumber",
+        "WellPosition",
+        "SequenceName",
+        "FullForwardPrimerSequence",
+        "IlluminaAdapterForward",
+        "ReversePrimerSequence_806rB",
+        "IlluminaAdapterReverse_806rB",
+        "LinkerPrimerSequenceReverse_806rB.1",
+        "PoolName",
+        "Platform",
+        "Subject",
+        "Habitat",
+        "Protocol",
+        "Day",
+        "Replicate",
+        "Dereplicate",
+        "Instrument",
+        "Extraction.Protocol",
+        "Tooth_Number",
+        "Tooth_Class",
+        "Tooth_Aspect",
+        "Jaw_LeftRight",
+        "Jaw_Quadrant",
+        "quant_reading",
+        "quant_volume",
+        "quant_sample_volume",
+        "pcr_replicates",
+        "pcrpur_elutionvolume",
+        "measured_concentration",
+        "uL_to_add",
+        "starting_concentration",
+        "total_dna",
+        "samp_conc",
+        "template_concentration_proxy",
+        "Description",
+        "Sample_or_Control",
+        "PlateName",
+        "PlateContents",
+        "PooledEquimolar_yn"
+      ],
+      "exported_files": [
+        "davis_oral_counts.tsv",
+        "davis_oral_taxonomy.tsv",
+        "davis_oral_metadata.tsv"
+      ]
+    }
+  },
+  "karstens_mock": {
+    "tsv_check": {
+      "cohort": "karstens_mock",
+      "n_samples": 10,
+      "n_taxa": 1414,
+      "total_reads": 1675028,
+      "min_lib_size": 40927,
+      "median_lib_size": 181347.0,
+      "max_lib_size": 251419,
+      "all_integer": true,
+      "all_nonnegative": true
+    },
+    "rdata_summary": {
+      "prefix": "karstens_mock",
+      "chosen_object": "ps",
+      "all_objects": {
+        "blank_ps": {
+          "name": "blank_ps",
+          "class": "phyloseq",
+          "nsamples": 1,
+          "ntaxa": 665
+        },
+        "vars_to_rm": {
+          "name": "vars_to_rm",
+          "class": "character",
+          "length": 10
+        },
+        "mock_ps": {
+          "name": "mock_ps",
+          "class": "phyloseq",
+          "nsamples": 9,
+          "ntaxa": 946
+        },
+        "ps": {
+          "name": "ps",
+          "class": "phyloseq",
+          "nsamples": 10,
+          "ntaxa": 1414
+        },
+        ".Random.seed": {
+          "name": ".Random.seed",
+          "class": "integer",
+          "length": 626
+        },
+        "asv_key": {
+          "name": "asv_key",
+          "class": "data.frame",
+          "nrow": 1414,
+          "ncol": 2
+        }
+      },
+      "taxa_are_rows_original": false,
+      "n_samples": 10,
+      "n_taxa": 1414,
+      "total_reads": 1675028,
+      "min_lib_size": 40927,
+      "median_lib_size": 181347,
+      "max_lib_size": 251419,
+      "min_value": 0,
+      "all_finite": true,
+      "all_integer": true,
+      "taxa_renamed_from_sequence": false,
+      "taxonomy_ranks": [
+        "Kingdom",
+        "Phylum",
+        "Class",
+        "Order",
+        "Family",
+        "Genus"
+      ],
+      "metadata_columns": [
+        "X.SampleID",
+        "SampleDescription",
+        "DNA_conc",
+        "SampleType",
+        "Description",
+        "is.neg"
+      ],
+      "exported_files": [
+        "karstens_mock_counts.tsv",
+        "karstens_mock_taxonomy.tsv",
+        "karstens_mock_metadata.tsv"
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-31T05:49:05.735280+00:00",
+  "total_files": 11,
+  "total_bytes": 12418494,
+  "files": [
+    {
+      "id": "baxter_shared_raw",
+      "cohort": "baxter_glne007",
+      "rel_path": "baxter_glne007/glne007.final.an.unique_list.shared",
+      "url": "https://raw.githubusercontent.com/SchlossLab/Baxter_glne007Modeling_GenomeMed_2015/master/data/glne007.final.an.unique_list.shared",
+      "bytes": 9464782,
+      "sha256": "8af201dfc2677fd42f29e2fca1006ab1622d6d15a6de95888be02231187ebb77"
+    },
+    {
+      "id": "baxter_shared_sub",
+      "cohort": "baxter_glne007",
+      "rel_path": "baxter_glne007/glne007.final.an.unique_list.0.03.subsample.0.03.filter.shared",
+      "url": "https://raw.githubusercontent.com/SchlossLab/Baxter_glne007Modeling_GenomeMed_2015/master/data/glne007.final.an.unique_list.0.03.subsample.0.03.filter.shared",
+      "bytes": 384810,
+      "sha256": "ed82cf3b3699088575e0e06a3dfac3ef30220a84b687b7593caee034b24fed6a"
+    },
+    {
+      "id": "baxter_taxonomy",
+      "cohort": "baxter_glne007",
+      "rel_path": "baxter_glne007/glne007.final.an.unique_list.0.03.cons.taxonomy",
+      "url": "https://raw.githubusercontent.com/SchlossLab/Baxter_glne007Modeling_GenomeMed_2015/master/data/glne007.final.an.unique_list.0.03.cons.taxonomy",
+      "bytes": 1122235,
+      "sha256": "668f8fde192a30530d18e820d1ee9915ea917205ff4ce5a3d2b071b320018083"
+    },
+    {
+      "id": "baxter_metadata",
+      "cohort": "baxter_glne007",
+      "rel_path": "baxter_glne007/metadata.tsv",
+      "url": "https://raw.githubusercontent.com/SchlossLab/Baxter_glne007Modeling_GenomeMed_2015/master/data/metadata.tsv",
+      "bytes": 46855,
+      "sha256": "cfb8e57116251e37904a0e7f45c96ee042ca9907732c835598a6be28c7deb381"
+    },
+    {
+      "id": "baxter_sra_map",
+      "cohort": "baxter_glne007",
+      "rel_path": "baxter_glne007/glne007.files",
+      "url": "https://raw.githubusercontent.com/SchlossLab/Baxter_glne007Modeling_GenomeMed_2015/master/data/glne007.files",
+      "bytes": 25013,
+      "sha256": "8bc09c059d2141c9644168e2ce9cee73aa8f010761c05655b8d360a2255a9797"
+    },
+    {
+      "id": "davis_oral_ps",
+      "cohort": "davis_oral_decontam",
+      "rel_path": "davis_oral_decontam/hypo_sa1_0001_DADA2_ps_new.Rdata",
+      "url": "https://raw.githubusercontent.com/benjjneb/DecontamManuscript/master/Analyses/OralContamination/hypo_sa1_0001_DADA2_ps_new.Rdata",
+      "bytes": 269320,
+      "sha256": "b384ea17bbdd968b738aed83fc07080259229cdbad44af077e34147491d20fda"
+    },
+    {
+      "id": "davis_oral_tax",
+      "cohort": "davis_oral_decontam",
+      "rel_path": "davis_oral_decontam/TAXannotate.csv",
+      "url": "https://raw.githubusercontent.com/benjjneb/DecontamManuscript/master/Analyses/OralContamination/TAXannotate.csv",
+      "bytes": 947813,
+      "sha256": "7509018cfa3736f7b1982176bf512406e818a0215efe20385c746196cc868c00"
+    },
+    {
+      "id": "davis_salter_db",
+      "cohort": "davis_oral_decontam",
+      "rel_path": "davis_oral_decontam/contamination_database.csv",
+      "url": "https://raw.githubusercontent.com/benjjneb/DecontamManuscript/master/Analyses/OralContamination/contamination_database.csv",
+      "bytes": 63385,
+      "sha256": "571516da1e8cd996ea80c95b26dc09d97f63ac505f3bc7d1ccc4c242590e98e2"
+    },
+    {
+      "id": "davis_homd_db",
+      "cohort": "davis_oral_decontam",
+      "rel_path": "davis_oral_decontam/oral_database.csv",
+      "url": "https://raw.githubusercontent.com/benjjneb/DecontamManuscript/master/Analyses/OralContamination/oral_database.csv",
+      "bytes": 3363,
+      "sha256": "0ae7bef98bf36ad412ee140ac682c91337c64dcb4872ae1edeb5bb358158ac6b"
+    },
+    {
+      "id": "karstens_mock_rd",
+      "cohort": "karstens_mock_dilution",
+      "rel_path": "karstens_mock_dilution/mockDilutions.RData",
+      "url": "https://raw.githubusercontent.com/lakarstens/ControllingContaminants16S/master/Analyses/mockDilutions.RData",
+      "bytes": 90365,
+      "sha256": "338925dd05757095bea928ee9ce12d339e4956bc5466018f6f4580d3dda9b24c"
+    },
+    {
+      "id": "karstens_map_csv",
+      "cohort": "karstens_mock_dilution",
+      "rel_path": "karstens_mock_dilution/map.csv",
+      "url": "https://raw.githubusercontent.com/lakarstens/ControllingContaminants16S/master/map.csv",
+      "bytes": 553,
+      "sha256": "b7e1fe8755e9cdfe6b44d5c5a6fc6a67cb960e8bb00870321183455a4f7c357c"
+    }
+  ]
+}

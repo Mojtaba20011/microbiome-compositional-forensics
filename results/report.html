@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microbiome Compositional Forensics Report</title>
+<style>
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.5px;
+    line-height: 1.62;
+    background: #e7e7e7;
+    color: #4f4f4f;
+    margin: 0;
+    padding: 32px 20px 64px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  h1, h2, h3 {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #222222;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  h1 { font-size: 1.85em; margin-bottom: 0.35em; text-align: center; }
+  h2 { font-size: 1.28em; margin-top: 2.1em; border-bottom: 1px solid #c6c6c6; padding-bottom: 4px; }
+  h3 { font-size: 1.05em; margin-top: 1.3em; }
+  a { color: #d5000d; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .title-block { text-align: center; margin-bottom: 24px; }
+  .meta-line { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.88em; color: #555; margin: 4px 0; }
+  .print-btn {
+    margin-top: 10px;
+    padding: 5px 12px;
+    font-size: 0.82em;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #f8f8f8;
+    border: 1px solid #bababa;
+    border-radius: 4px;
+    color: #222;
+    cursor: pointer;
+    text-shadow: none;
+  }
+  .print-btn:hover { background: #ededed; }
+  .toc { font-size: 0.92em; margin: 16px 0 22px; }
+  .toc a { margin-right: 12px; white-space: nowrap; }
+  .alert {
+    background: #f8f8f8;
+    border: 1px solid #bababa;
+    border-radius: 4px;
+    padding: 12px 15px;
+    margin: 16px 0;
+    font-size: 0.94em;
+    text-shadow: none;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .kpi {
+    background: #f8f8f8;
+    border: 1px solid #bababa;
+    border-radius: 4px;
+    padding: 10px 8px;
+    text-align: center;
+    text-shadow: none;
+  }
+  .kpi .val { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.15em; font-weight: 700; color: #222; }
+  .kpi .lbl { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 0.72em; color: #666; margin-top: 2px; }
+  .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.80em;
+    background: #f8f8f8;
+    border: 2px solid #d4d4d4;
+    font-variant-numeric: tabular-nums;
+    text-shadow: none;
+  }
+  th, td {
+    border: 1px solid #d4d4d4;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #ebebeb; color: #222; font-weight: 700; }
+  td.num { text-align: right; white-space: nowrap; }
+  code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.92em;
+    color: #222222;
+    text-shadow: none;
+  }
+  figure {
+    margin: 20px 0;
+    background: #f8f8f8;
+    border: 1px solid #bababa;
+    border-radius: 4px;
+    padding: 10px;
+    text-shadow: none;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+  }
+  figcaption {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.80em;
+    color: #555;
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+    text-shadow: none;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 94vh; background: #fff; border-radius: 3px; }
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media print {
+    body { background: #fff; padding: 0; text-shadow: none; }
+    .print-btn, .lightbox { display: none !important; }
+    figure { break-inside: avoid; border-color: #ccc; }
+    table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="title-block">
+    <h1>Microbiome Compositional Forensics Report</h1>
+    <div class="meta-line">Mojtaba Rahmati &lt;mojtaba.rahmati.2001@gmail.com&gt;</div>
+    <div class="meta-line">Repository: <code>microbiome-compositional-forensics</code> &middot; Generated: <code>2026-12-31T07:11:47.586319+00:00</code> &middot; Raw manifest: <code>12418494</code> bytes</div>
+    <div class="meta-line">Cohorts: Baxter GLNE007 (PMID <code>27056827</code>) &middot; Davis/Proctor Oral 16S (PMID <code>30558773</code>, <code>29445129</code>) &middot; Karstens Mock (PMID <code>31164453</code>)</div>
+    <div class="meta-line">Dual Runtime: Python <code>3.12.16</code> (Windows) + R <code>R version 4.4.3 (2025-02-28)</code> (WSL2 <code>microbiome-r</code>) &middot; Peak RSS: <code>0.1230 GiB</code></div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <p><strong>Summary.</strong> This study audits four recurring statistical traps in 16S rRNA microbiome analysis across three open-access benchmark cohorts (<code>11</code> checksum-locked files, <code>11.84 MiB</code>). In Baxter GLNE007 (<code>N = 490</code> patients, <code>n = 488</code> complete cases), recruitment site strongly confounds diagnosis (Cramer's <code>V = 0.3944</code>, <code>p = 2.33e-30</code>), causing raw Bray-Curtis <code>PERMANOVA</code> significance for diagnosis to shift from <code>p = 0.0490</code> to <code>p = 0.0740</code> after marginal adjustment, while <code>betadisper</code> shows higher dispersion in cancer (<code>p = 0.0030</code>). Under a <code>Site</code>-stratified permutation null (<code>B = 20</code>), unscreened <code>ANCOM-BC2</code> produced a median of <code>5</code> false discoveries (<code>mean FPR = 0.1322</code>), which collapsed to <code>0</code> when applying the pseudo-count sensitivity gate (<code>passed_ss</code>); similarly, all <code>7</code> adenoma hits failed <code>passed_ss</code> (<code>7 &rarr; 0</code>). Across <code>P1</code>-<code>P5</code> perturbations, <code>4/18</code> candidate CRC genera remained <code>ROBUST</code> (<code>Peptostreptococcus</code>, <code>Porphyromonas</code>, <code>Parvimonas</code>, and <code>Fusobacterium</code>), whereas <code>9/18</code> were classified <code>ARTIFACT_OR_CONFOUNDED</code>. In reagent-contamination benchmarks, pooled <code>decontam</code> removed <code>12.79%</code> to <code>15.76%</code> of Salter-listed reads with <code>0/82</code> HOMD false positives in oral samples, and preserved <code>9/9</code> mock ASVs in dilution titrations where naive blank subtraction removed <code>3/9</code> true taxa via cross-talk.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val"><code>488/490</code></div><div class="lbl">Baxter Complete Cases</div></div>
+    <div class="kpi"><div class="val"><code>0.394</code></div><div class="lbl">Site &times; dx Cramer's V</div></div>
+    <div class="kpi"><div class="val"><code>5 &rarr; 0</code></div><div class="lbl">ANCOM-BC2 Null Med FP (<code>passed_ss</code>)</div></div>
+    <div class="kpi"><div class="val"><code>4/18</code></div><div class="lbl">ROBUST CRC Genera</div></div>
+  </div>
+
+  <div class="toc">
+    <strong>Table of contents.</strong>
+    <a href="#sec1">1. Design &amp; Forensics</a>
+    <a href="#sec2">2. Beta-Diversity &amp; Dispersion</a>
+    <a href="#sec3">3. Compositional DA &amp; Nulls</a>
+    <a href="#sec4">4. Kitome &amp; decontam</a>
+    <a href="#sec5">5. Perturbations &amp; Verdicts</a>
+    <a href="#sec6">6. Limitations and Untested Space</a>
+    <a href="#sec7">7. References</a>
+  </div>
+
+  <h2 id="sec1">1. Study Design and Pre-Modeling Forensics</h2>
+  <p>All <code>11</code> raw inputs were fetched directly from primary author repositories and verified against exact byte lengths and <code>SHA-256</code> digests in <code>data/raw/manifest_sha256.json</code>. Pre-modeling checks (<code>bio-metadata-forensics v3.0</code>) flagged zero blockers (<code>BLOCKER = 0</code>, <code>MAJOR = 3</code>, <code>MINOR = 2</code>) and identified four concrete input hazards before modeling began:</p>
+  <div class="alert">
+    <strong>Pre-modeling pitfalls caught before statistics ran:</strong>
+    <ul>
+      <li><strong>Classic Mac line endings:</strong> Baxter <code>metadata.tsv</code> uses bare <code>\r</code> separators (<code>490</code> CR, <code>0</code> LF), normalized deterministically via <code>read_tsv_universal_newlines()</code>.</li>
+      <li><strong>Trailing-tab mothur columns:</strong> Both Baxter <code>.shared</code> files ended with an all-<code>NaN</code> trailing column, explicitly stripped before integer validation.</li>
+      <li><strong>Sentinel zero anthropometrics:</strong> Patient <code>2495653</code> (adenoma, U Michigan) carried <code>Height = 0.0</code>, <code>Weight = 0.0</code>, and <code>BMI = 0.0</code>; patient <code>2611670</code> (cancer, U Michigan) had missing <code>BMI</code>. Both were coerced to <code>NaN</code>, yielding <code>n = 488</code> complete cases.</li>
+      <li><strong>Excel coercion &amp; pooling traps in Cohort B:</strong> <code>davis_oral_metadata.tsv</code> contained <code>1</code> Excel <code>#NAME?</code> value in <code>Replicate</code>, <code>21</code> <code>R04</code> PCR barcode replicates, and the known double-pooled outlier <code>P1104C08703R00</code>. Excluding these plus <code>tube</code> extractions yielded <code>n = 569</code> clean <code>plate + R00</code> libraries (<code>539</code> biological, <code>30</code> blanks, <code>6</code> plates).</li>
+    </ul>
+  </div>
+  <p>In Cohort A, collapsing <code>9,467</code> raw OTUs into <code>308</code> genus-level features (<code>115</code> at <code>&ge; 10%</code> prevalence; <code>87</code> non-zero in the author subsample) conserved 100% of <code>20,942,433</code> reads with zero unmapped OTUs. The core design matrix (<code>dx + Site + Age + Gender + BMI</code>) was full rank (<code>9/9</code>) with max <code>VIF = 1.980</code>. However, recruitment center was strongly associated with diagnosis (<code>V = 0.3944</code>, <code>p = 2.33e-30</code>), alongside age (<code>p = 2.18e-15</code>), sex (<code>V = 0.2210</code>, <code>p = 6.36e-06</code>), and BMI (<code>p = 0.0006</code>).</p>
+
+  <figure>
+    <img src="figures/fig01_metadata_and_site_confounding.png" alt="Metadata and Site confounding diagnostics in Baxter GLNE007" onclick="openLightbox(this)">
+    <figcaption><strong>Figure 1.</strong> Cohort A (Baxter GLNE007, <code>n = 490</code>) pre-modeling diagnostics: (A) recruitment imbalance across four clinical centers, (B) log10 library depth by site (Kruskal <code>p = 0.364</code>, min <code>10,530</code> reads), and (C) variance explained (<code>R&sup2;</code>) on Aitchison PCA axes 1 and 2, showing stronger associations with <code>Site</code> and sequencing depth than with <code>dx</code>.</figcaption>
+  </figure>
+
+  <h2 id="sec2">2. Beta-Diversity: Site Confounding vs. Dispersion Heterogeneity (H2)</h2>
+  <p>We evaluated <code>vegan::adonis2</code> (<code>999</code> permutations) across five distance matrices on the identical <code>n = 488</code> complete-case set, pairing unadjusted <code>~ dx</code> models with marginal covariate-adjusted <code>~ dx + Site + Age + Gender + BMI</code> models and <code>vegan::betadisper</code> homogeneity tests.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Distance</th><th>Model</th><th>Term</th><th class="num">R&sup2;</th><th class="num">F</th><th class="num">p-value</th></tr></thead>
+      <tbody><tr><td><code>Aitchison_Genus</code></td><td><code>unadjusted_dx</code></td><td><code>Model</code></td><td class='num'><code>0.0109</code></td><td class='num'><code>2.678</code></td><td class='num'><code>0.0010</code></td></tr><tr><td><code>Aitchison_Genus</code></td><td><code>adjusted_margin</code></td><td><code>dx</code></td><td class='num'><code>0.0087</code></td><td class='num'><code>2.169</code></td><td class='num'><code>0.0010</code></td></tr><tr><td><code>Aitchison_Genus</code></td><td><code>adjusted_margin</code></td><td><code>Site</code></td><td class='num'><code>0.0106</code></td><td class='num'><code>1.765</code></td><td class='num'><code>0.0010</code></td></tr><tr><td><code>BrayCurtis_Genus_Raw</code></td><td><code>unadjusted_dx</code></td><td><code>Model</code></td><td class='num'><code>0.0071</code></td><td class='num'><code>1.735</code></td><td class='num'><code>0.0490</code></td></tr><tr><td><code>BrayCurtis_Genus_Raw</code></td><td><code>adjusted_margin</code></td><td><code>dx</code></td><td class='num'><code>0.0062</code></td><td class='num'><code>1.538</code></td><td class='num'><code>0.0740</code></td></tr><tr><td><code>BrayCurtis_Genus_Raw</code></td><td><code>adjusted_margin</code></td><td><code>Site</code></td><td class='num'><code>0.0100</code></td><td class='num'><code>1.662</code></td><td class='num'><code>0.0140</code></td></tr><tr><td><code>BrayCurtis_Genus_Subsampled</code></td><td><code>unadjusted_dx</code></td><td><code>Model</code></td><td class='num'><code>0.0067</code></td><td class='num'><code>1.631</code></td><td class='num'><code>0.0670</code></td></tr><tr><td><code>BrayCurtis_Genus_Subsampled</code></td><td><code>adjusted_margin</code></td><td><code>dx</code></td><td class='num'><code>0.0058</code></td><td class='num'><code>1.455</code></td><td class='num'><code>0.1000</code></td></tr><tr><td><code>BrayCurtis_Genus_Subsampled</code></td><td><code>adjusted_margin</code></td><td><code>Site</code></td><td class='num'><code>0.0094</code></td><td class='num'><code>1.564</code></td><td class='num'><code>0.0290</code></td></tr><tr><td><code>Jaccard_Genus_Raw</code></td><td><code>unadjusted_dx</code></td><td><code>Model</code></td><td class='num'><code>0.0100</code></td><td class='num'><code>2.459</code></td><td class='num'><code>0.0010</code></td></tr><tr><td><code>Jaccard_Genus_Raw</code></td><td><code>adjusted_margin</code></td><td><code>dx</code></td><td class='num'><code>0.0087</code></td><td class='num'><code>2.161</code></td><td class='num'><code>0.0010</code></td></tr><tr><td><code>Jaccard_Genus_Raw</code></td><td><code>adjusted_margin</code></td><td><code>Site</code></td><td class='num'><code>0.0090</code></td><td class='num'><code>1.485</code></td><td class='num'><code>0.0040</code></td></tr><tr><td><code>Aitchison_OTU_Sensitivity</code></td><td><code>unadjusted_dx</code></td><td><code>Model</code></td><td class='num'><code>0.0082</code></td><td class='num'><code>2.001</code></td><td class='num'><code>0.0010</code></td></tr><tr><td><code>Aitchison_OTU_Sensitivity</code></td><td><code>adjusted_margin</code></td><td><code>dx</code></td><td class='num'><code>0.0065</code></td><td class='num'><code>1.609</code></td><td class='num'><code>0.0010</code></td></tr><tr><td><code>Aitchison_OTU_Sensitivity</code></td><td><code>adjusted_margin</code></td><td><code>Site</code></td><td class='num'><code>0.0098</code></td><td class='num'><code>1.621</code></td><td class='num'><code>0.0010</code></td></tr></tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Distance</th><th class="num">dx Disp. F</th><th class="num">dx Disp. p</th><th class="num">Normal</th><th class="num">Adenoma</th><th class="num">Cancer</th><th class="num">Site Disp. p</th></tr></thead>
+      <tbody><tr><td><code>Aitchison_Genus</code></td><td class='num'><code>7.644</code></td><td class='num'><code>0.0010</code></td><td class='num'><code>16.949</code></td><td class='num'><code>17.437</code></td><td class='num'><code>18.262</code></td><td class='num'><code>0.6520</code></td></tr><tr><td><code>BrayCurtis_Genus_Raw</code></td><td class='num'><code>6.867</code></td><td class='num'><code>0.0030</code></td><td class='num'><code>0.362</code></td><td class='num'><code>0.362</code></td><td class='num'><code>0.398</code></td><td class='num'><code>0.2480</code></td></tr><tr><td><code>BrayCurtis_Genus_Subsampled</code></td><td class='num'><code>6.304</code></td><td class='num'><code>0.0040</code></td><td class='num'><code>0.361</code></td><td class='num'><code>0.361</code></td><td class='num'><code>0.397</code></td><td class='num'><code>0.2710</code></td></tr><tr><td><code>Jaccard_Genus_Raw</code></td><td class='num'><code>0.855</code></td><td class='num'><code>0.4120</code></td><td class='num'><code>0.312</code></td><td class='num'><code>0.311</code></td><td class='num'><code>0.318</code></td><td class='num'><code>0.3270</code></td></tr><tr><td><code>Aitchison_OTU_Sensitivity</code></td><td class='num'><code>2.205</code></td><td class='num'><code>0.1080</code></td><td class='num'><code>34.198</code></td><td class='num'><code>35.257</code></td><td class='num'><code>35.237</code></td><td class='num'><code>0.1730</code></td></tr></tbody>
+    </table>
+  </div>
+  <p>On raw <code>Bray-Curtis</code>, unadjusted diagnosis reached marginal significance (<code>R&sup2; = 0.0071</code>, <code>p = 0.0490</code>), but marginal adjustment attenuated it past 0.05 (<code>R&sup2; = 0.0062</code>, <code>p = 0.0740</code>), while <code>Site</code> explained more variance (<code>R&sup2; = 0.0100</code>, <code>p = 0.0140</code>). Crucially, <code>betadisper</code> detected elevated dispersion in cancer on both <code>Aitchison_Genus</code> (<code>F = 7.644</code>, <code>p = 0.0010</code>) and <code>BrayCurtis_Genus_Raw</code> (<code>F = 6.867</code>, <code>p = 0.0030</code>), consistent with the Anna Karenina principle (Zaneveld et al., 2017). Among genus-level distances, only binary <code>Jaccard_Genus_Raw</code> combined adjusted significance (<code>p = 0.0010</code>) with homogeneous dispersion (<code>p = 0.4120</code>); at finer OTU resolution, <code>Aitchison_OTU_Sensitivity</code> likewise retained adjusted significance (<code>p = 0.0010</code>) with non-significant dispersion (<code>p = 0.1080</code>).</p>
+
+  <figure>
+    <img src="figures/fig02_permanova_vs_betadisper.png" alt="PERMANOVA versus betadisper comparison across five distance matrices" onclick="openLightbox(this)">
+    <figcaption><strong>Figure 2.</strong> Stage 2 beta-diversity audit (<code>n = 488</code>, <code>999</code> permutations): (A) unadjusted <code>dx</code> vs. marginal adjusted <code>dx</code> and <code>Site</code> <code>R&sup2;</code>, (B) Bray-Curtis distance-to-centroid distributions showing higher variance in cancer, and (C) Aitchison genus PCA with group centroids and 95% ellipses.</figcaption>
+  </figure>
+
+  <h2 id="sec3">3. Compositional Differential Abundance and Null Calibration (H1)</h2>
+  <p>Six differential abundance workflows were evaluated on the exact same universe of <code>115</code> genera (<code>&ge; 10%</code> prevalence). Pairwise Jaccard overlap across cancer-vs-normal calls ranged from <code>0.3571</code> to <code>0.7000</code>, reflecting sensitivity to normalization and covariate handling (Nearing et al., 2022).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Contrast</th><th>Method</th><th class="num">Nominal Hits (&alpha;=0.05)</th><th class="num">BH Hits (&alpha;=0.05)</th><th class="num">passed_ss</th></tr></thead>
+      <tbody><tr><td><code>adenoma_vs_normal</code></td><td><code>ALDEx2_GLM_Adjusted</code></td><td class='num'><code>1</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>adenoma_vs_normal</code></td><td><code>ANCOMBC2_Adjusted</code></td><td class='num'><code>13</code></td><td class='num'><code>7</code></td><td class='num'><code>0</code></td></tr><tr><td><code>adenoma_vs_normal</code></td><td><code>CLR_OLS_Adjusted</code></td><td class='num'><code>5</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>adenoma_vs_normal</code></td><td><code>CLR_OLS_Unadjusted</code></td><td class='num'><code>10</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>adenoma_vs_normal</code></td><td><code>Rarefied_Wilcoxon</code></td><td class='num'><code>8</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>adenoma_vs_normal</code></td><td><code>TSS_Wilcoxon_Naive</code></td><td class='num'><code>11</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>cancer_vs_normal</code></td><td><code>ALDEx2_GLM_Adjusted</code></td><td class='num'><code>12</code></td><td class='num'><code>5</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>cancer_vs_normal</code></td><td><code>ANCOMBC2_Adjusted</code></td><td class='num'><code>17</code></td><td class='num'><code>8</code></td><td class='num'><code>5</code></td></tr><tr><td><code>cancer_vs_normal</code></td><td><code>CLR_OLS_Adjusted</code></td><td class='num'><code>22</code></td><td class='num'><code>9</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>cancer_vs_normal</code></td><td><code>CLR_OLS_Unadjusted</code></td><td class='num'><code>27</code></td><td class='num'><code>11</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>cancer_vs_normal</code></td><td><code>Rarefied_Wilcoxon</code></td><td class='num'><code>21</code></td><td class='num'><code>8</code></td><td class='num'><code>NA</code></td></tr><tr><td><code>cancer_vs_normal</code></td><td><code>TSS_Wilcoxon_Naive</code></td><td class='num'><code>23</code></td><td class='num'><code>9</code></td><td class='num'><code>NA</code></td></tr></tbody>
+    </table>
+  </div>
+  <h3>Site-Stratified Permutation Null Calibration</h3>
+  <p>Diagnosis labels were shuffled strictly inside each clinical center to preserve <code>Site &times; dx</code> recruitment counts. Without the pseudo-count sensitivity filter, <code>ANCOM-BC2</code> produced inflated false discoveries under the null (median <code>5</code>, mean <code>4.60</code>, max <code>10</code>, empirical FPR <code>0.1322</code> at nominal <code>p &lt; 0.05</code>). Enforcing <code>passed_ss == TRUE</code> reduced median null false discoveries to <code>0</code> (mean <code>0.45</code>, max <code>2</code>; <code>7/20 = 35%</code> of null runs retained 1-2 hits, vs. <code>0/20</code> for <code>ALDEx2</code> and <code>0/50</code> for <code>CLR_OLS_Adjusted</code>), consistent with Lin and Peddada (2024). The same filter eliminated all <code>7</code> unconfirmed adenoma hits (<code>7 &rarr; 0</code>). Two null-loop caveats apply: (1) for runtime, the heavy null loop ran <code>ANCOM-BC2</code> with <code>struc_zero = FALSE</code> and <code>ALDEx2</code> with <code>mc.samples = 64</code> (vs. <code>128</code> observed), and (2) <code>Rarefied_Wilcoxon</code> pads <code>28/115</code> absent author-subsampled genera with zeros (<code>p = 1.0</code>), so its active-universe FPR across the <code>87</code> non-zero genera is <code>0.0529</code> rather than <code>0.0400</code>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th class="num">B</th><th class="num">Med Hits</th><th class="num">Mean Hits</th><th class="num">Max Hits</th><th class="num">Med Hits (ss)</th><th class="num">Mean FPR (p&lt;0.05)</th></tr></thead>
+      <tbody><tr><td><code>ALDEx2_GLM_Adjusted</code></td><td class='num'><code>20</code></td><td class='num'><code>0</code></td><td class='num'><code>0.00</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td><td class='num'><code>0.0191</code></td></tr><tr><td><code>ANCOMBC2_Adjusted</code></td><td class='num'><code>20</code></td><td class='num'><code>5</code></td><td class='num'><code>4.60</code></td><td class='num'><code>10</code></td><td class='num'><code>0</code></td><td class='num'><code>0.1322</code></td></tr><tr><td><code>CLR_OLS_Adjusted</code></td><td class='num'><code>50</code></td><td class='num'><code>0</code></td><td class='num'><code>0.00</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td><td class='num'><code>0.0438</code></td></tr><tr><td><code>CLR_OLS_Unadjusted</code></td><td class='num'><code>50</code></td><td class='num'><code>0</code></td><td class='num'><code>0.04</code></td><td class='num'><code>1</code></td><td class='num'><code>NA</code></td><td class='num'><code>0.0607</code></td></tr><tr><td><code>Rarefied_Wilcoxon</code></td><td class='num'><code>50</code></td><td class='num'><code>0</code></td><td class='num'><code>0.00</code></td><td class='num'><code>0</code></td><td class='num'><code>NA</code></td><td class='num'><code>0.0400</code></td></tr><tr><td><code>TSS_Wilcoxon_Naive</code></td><td class='num'><code>50</code></td><td class='num'><code>0</code></td><td class='num'><code>0.02</code></td><td class='num'><code>1</code></td><td class='num'><code>NA</code></td><td class='num'><code>0.0558</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <figure>
+    <img src="figures/fig03_compositional_da_and_nulls.png" alt="Cross-method DA comparison, Jaccard heatmap, and Site-stratified null calibration" onclick="openLightbox(this)">
+    <figcaption><strong>Figure 3.</strong> Stage 3 differential abundance benchmark (<code>115</code> genera, <code>n = 488</code>): (A) significant discoveries highlighting <code>ANCOM-BC2</code> filtering by <code>passed_ss</code> (<code>8 &rarr; 5</code> cancer, <code>7 &rarr; 0</code> adenoma), (B) pairwise Jaccard overlap for cancer vs. normal, and (C) <code>Site</code>-stratified permutation null FPR calibration.</figcaption>
+  </figure>
+
+  <h2 id="sec4">4. Kitome and Low-Biomass Decontamination Benchmarks (H3)</h2>
+  <p>Because Baxter GLNE007 contains no extraction blanks, contaminant removal was benchmarked independently on Cohort B (Davis/Proctor oral 16S: <code>539</code> biological samples, <code>30</code> blanks, <code>424</code> Salter-only ASVs, <code>82</code> HOMD-only ASVs) and Cohort C (Karstens ZymoBIOMICS mock dilution <code>D0</code>-<code>D8</code> plus blank, <code>946</code> ASVs evaluated against <code>9</code> exact mock ASVs).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Oral 16S Mode</th><th class="num">TP (Salter)</th><th class="num">FP (HOMD)</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">Salter Reads Rm</th><th class="num">HOMD Reads Rm</th></tr></thead>
+      <tbody><tr><td><code>frequency_pooled_0.1</code></td><td class='num'><code>20</code></td><td class='num'><code>0</code></td><td class='num'><code>0.0472</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>13.18%</code></td><td class='num'><code>0.00%</code></td></tr><tr><td><code>prevalence_pooled_0.1</code></td><td class='num'><code>77</code></td><td class='num'><code>0</code></td><td class='num'><code>0.1816</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>12.79%</code></td><td class='num'><code>0.00%</code></td></tr><tr><td><code>prevalence_pooled_0.5</code></td><td class='num'><code>89</code></td><td class='num'><code>0</code></td><td class='num'><code>0.2099</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>15.76%</code></td><td class='num'><code>0.00%</code></td></tr><tr><td><code>combined_pooled_0.1</code></td><td class='num'><code>42</code></td><td class='num'><code>0</code></td><td class='num'><code>0.0991</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>15.48%</code></td><td class='num'><code>0.00%</code></td></tr><tr><td><code>combined_batch_plate_0.1</code></td><td class='num'><code>33</code></td><td class='num'><code>1</code></td><td class='num'><code>0.0778</code></td><td class='num'><code>0.9878</code></td><td class='num'><code>15.43%</code></td><td class='num'><code>0.01%</code></td></tr></tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Mock Dilution Strategy</th><th class="num">TP (Contam)</th><th class="num">FP (Mock)</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Mock Spec.</th></tr></thead>
+      <tbody><tr><td><code>decontam_freq_0.1</code></td><td class='num'><code>34</code></td><td class='num'><code>0/9</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>0.0363</code></td><td class='num'><code>0.0700</code></td><td class='num'><code>1.0000</code></td></tr><tr><td><code>decontam_freq_0.3</code></td><td class='num'><code>158</code></td><td class='num'><code>0/9</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>0.1686</code></td><td class='num'><code>0.2886</code></td><td class='num'><code>1.0000</code></td></tr><tr><td><code>decontam_freq_0.5</code></td><td class='num'><code>246</code></td><td class='num'><code>0/9</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>0.2625</code></td><td class='num'><code>0.4159</code></td><td class='num'><code>1.0000</code></td></tr><tr><td><code>naive_relabund_0.1pct</code></td><td class='num'><code>580</code></td><td class='num'><code>0/9</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>0.6190</code></td><td class='num'><code>0.7647</code></td><td class='num'><code>1.0000</code></td></tr><tr><td><code>naive_relabund_1pct</code></td><td class='num'><code>918</code></td><td class='num'><code>0/9</code></td><td class='num'><code>1.0000</code></td><td class='num'><code>0.9797</code></td><td class='num'><code>0.9898</code></td><td class='num'><code>1.0000</code></td></tr><tr><td><code>naive_blank_subtraction</code></td><td class='num'><code>194</code></td><td class='num'><code>3/9</code></td><td class='num'><code>0.9848</code></td><td class='num'><code>0.2070</code></td><td class='num'><code>0.3422</code></td><td class='num'><code>0.6667</code></td></tr></tbody>
+    </table>
+  </div>
+  <p>In Cohort B, all pooled <code>decontam</code> modes preserved <code>82/82</code> HOMD resident ASVs (<code>Specificity = 1.0000</code>) while removing <code>12.79%</code> to <code>15.76%</code> of Salter-listed reads; plate-batched combined mode flagged only <code>1</code> HOMD ASV (<code>0.01%</code> of HOMD reads). In Cohort C, the 8 bacterial species in the ZymoBIOMICS mock map to <code>9</code> exact V4 ASVs (including intragenomic <em>Enterobacteriaceae</em> copy variant <code>ASV_8</code>, accounting for <code>99.95%</code> of <code>D0</code> reads vs. <code>96.82%</code> by genus name alone). Mock share dropped from <code>99.95%</code> at <code>D0</code> (<code>138.8 ng/&micro;L</code>) to <code>19.94%</code> at <code>D8</code> (<code>13.8 ng/&micro;L</code>) and <code>1.17%</code> in the blank (<code>10.5 ng/&micro;L</code>). Across thresholds <code>0.1</code> to <code>0.5</code>, <code>decontam</code> removed <code>0/9</code> true mock ASVs (<code>Specificity = 1.0000</code>, low recall <code>0.0363</code> to <code>0.2625</code> at <code>n = 9</code>). Although <code>naive_relabund_1pct</code> reached <code>F1 = 0.9898</code> on this equimolar mock (where true species start at ~10-15%), a 1% cutoff would discard rare clinical pathogens such as <code>Fusobacterium</code> or <code>Parvimonas</code>. Conversely, naive blank subtraction removed <code>3/9</code> true mock ASVs (<code>Specificity = 0.6667</code>) because cross-talk placed mock sequences inside the extraction blank.</p>
+
+  <figure>
+    <img src="figures/fig04_decontam_kitome_benchmark.png" alt="Kitome decontamination benchmarks on oral 16S and mock dilution cohorts" onclick="openLightbox(this)">
+    <figcaption><strong>Figure 4.</strong> Stage 4 decontamination benchmarks: (A) Cohort B oral 16S (<code>n = 569</code>, <code>30</code> blanks) Salter TP vs. HOMD FP, (B) Cohort C dilution titration from <code>D0</code> to <code>D8</code> and blank, and (C) Cohort C mock specificity vs. contaminant recall showing naive blank-subtraction damage.</figcaption>
+  </figure>
+
+  <h2 id="sec5">5. Counterfactual Perturbations and Four-Tier Verdicts (H4)</h2>
+  <p>All <code>18</code> union cancer-vs-normal genera (<code>FDR &lt; 0.05</code> in at least one method) were stress-tested across five perturbation families (<code>P1</code>-<code>P5</code>): unadjusted vs. 4-fold leave-one-site-out (<code>LOSO</code>) CLR OLS and <code>ANCOM-BC2</code>, excluding antibiotic users (<code>n = 5</code>) and low-complexity runs (<code>n = 13</code>), retaining all <code>n = 490</code> patients without <code>BMI</code>, restricting controls to <code>Normal</code> (excluding <code>50</code> <code>High Risk Normal</code>; note <code>0</code> genera differed between <code>High Risk Normal</code> and <code>Normal</code> at <code>FDR &lt; 0.05</code>), fitting a 5-tier ordinal clinical trend, varying prevalence cutoffs (<code>5%</code> and <code>20%</code>), and testing raw OTU-level concordance.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Headline Hypothesis</th><th>Verdict</th><th>Evidence Summary</th></tr></thead>
+      <tbody><tr><td><strong>H1</strong></td><td>Compositional DA disagreement &amp; ANCOM-BC2 passed_ss null rescue</td><td><code>ROBUST</code></td><td>ANCOM-BC2 raw q&lt;0.05 yielded median 5 false positives (mean 4.60, FPR=0.1322) under Site-stratified null vs. median 0 (mean 0.45, max 2, 7/20 runs &gt;=1 FP) with passed_ss; adenoma hits dropped 7-&gt;0.</td></tr><tr><td><strong>H2</strong></td><td>Beta-diversity Site confounding &amp; Anna Karenina dispersion trap</td><td><code>ROBUST</code></td><td>Bray-Curtis raw dx shifted from p=0.049 (unadjusted) to p=0.074 (adjusted margin) with significant dispersion heterogeneity (betadisper p=0.003).</td></tr><tr><td><strong>H3</strong></td><td>decontam high-specificity kitome triage &amp; naive blank-subtraction cross-talk trap</td><td><code>ROBUST</code></td><td>Cohort B pooled modes removed 12.79%-15.76% of Salter reads with 0/82 HOMD FP; Cohort C decontam removed 0/9 mock ASVs vs. 3/9 destroyed by naive blank subtraction (caveat: low recall 0.036-0.263 at n=9).</td></tr><tr><td><strong>H4</strong></td><td>CRC biomarker perturbation stability (18 union genera, P1-P5)</td><td><code>CONTEXT_OR_PROXY_DEPENDENT</code></td><td>Counts: {&#x27;ARTIFACT_OR_CONFOUNDED&#x27;: 9, &#x27;ROBUST&#x27;: 4, &#x27;FRAGILE&#x27;: 3, &#x27;CONTEXT_OR_PROXY_DEPENDENT&#x27;: 2}. Core oral-origin pathobionts (e.g., Peptostreptococcus, Porphyromonas, Parvimonas, Fusobacterium) dominate robust calls; HRN vs Normal FDR&lt;0.05 = 0.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Taxon</th><th class="num">ABC2 LFC</th><th class="num">q-value</th><th class="num">passed_ss</th><th class="num">Methods</th><th class="num">CLR Perts</th><th class="num">LOSO</th><th class="num">OTU Rep</th><th>Verdict</th></tr></thead>
+      <tbody><tr><td><code>Succiniclasticum</code></td><td class='num'><code>1.487</code></td><td class='num'><code>0.0017</code></td><td class='num'><code>False</code></td><td class='num'><code>0/6</code></td><td class='num'><code>0/10</code></td><td class='num'><code>4/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Alloprevotella</code></td><td class='num'><code>1.132</code></td><td class='num'><code>0.0253</code></td><td class='num'><code>False</code></td><td class='num'><code>0/6</code></td><td class='num'><code>3/11</code></td><td class='num'><code>4/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Sutterella</code></td><td class='num'><code>-1.044</code></td><td class='num'><code>0.0307</code></td><td class='num'><code>False</code></td><td class='num'><code>0/6</code></td><td class='num'><code>0/11</code></td><td class='num'><code>4/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Gemella</code></td><td class='num'><code>0.713</code></td><td class='num'><code>0.1975</code></td><td class='num'><code>False</code></td><td class='num'><code>1/6</code></td><td class='num'><code>8/11</code></td><td class='num'><code>1/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Anaerostipes</code></td><td class='num'><code>-0.408</code></td><td class='num'><code>0.6704</code></td><td class='num'><code>False</code></td><td class='num'><code>1/6</code></td><td class='num'><code>5/11</code></td><td class='num'><code>0/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Methylobacterium</code></td><td class='num'><code>-0.374</code></td><td class='num'><code>0.7460</code></td><td class='num'><code>False</code></td><td class='num'><code>1/6</code></td><td class='num'><code>8/11</code></td><td class='num'><code>0/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Subdoligranulum</code></td><td class='num'><code>-0.394</code></td><td class='num'><code>0.7460</code></td><td class='num'><code>False</code></td><td class='num'><code>1/6</code></td><td class='num'><code>8/10</code></td><td class='num'><code>0/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Mogibacterium</code></td><td class='num'><code>0.055</code></td><td class='num'><code>0.9773</code></td><td class='num'><code>True</code></td><td class='num'><code>1/6</code></td><td class='num'><code>2/11</code></td><td class='num'><code>0/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Peptococcus</code></td><td class='num'><code>0.037</code></td><td class='num'><code>0.9793</code></td><td class='num'><code>False</code></td><td class='num'><code>1/6</code></td><td class='num'><code>2/10</code></td><td class='num'><code>0/4</code></td><td class='num'><code>False</code></td><td><code>ARTIFACT_OR_CONFOUNDED</code></td></tr><tr><td><code>Anaerococcus</code></td><td class='num'><code>0.734</code></td><td class='num'><code>0.2442</code></td><td class='num'><code>True</code></td><td class='num'><code>3/6</code></td><td class='num'><code>9/10</code></td><td class='num'><code>1/4</code></td><td class='num'><code>True</code></td><td><code>CONTEXT_OR_PROXY_DEPENDENT</code></td></tr><tr><td><code>Betaproteobacteria_unclassified</code></td><td class='num'><code>-0.365</code></td><td class='num'><code>0.7559</code></td><td class='num'><code>False</code></td><td class='num'><code>2/6</code></td><td class='num'><code>9/11</code></td><td class='num'><code>1/4</code></td><td class='num'><code>False</code></td><td><code>CONTEXT_OR_PROXY_DEPENDENT</code></td></tr><tr><td><code>Pasteurellaceae_unclassified</code></td><td class='num'><code>-1.145</code></td><td class='num'><code>0.0092</code></td><td class='num'><code>True</code></td><td class='num'><code>5/6</code></td><td class='num'><code>11/11</code></td><td class='num'><code>4/4</code></td><td class='num'><code>True</code></td><td><code>FRAGILE</code></td></tr><tr><td><code>Lachnospiraceae_unclassified</code></td><td class='num'><code>-0.398</code></td><td class='num'><code>0.4576</code></td><td class='num'><code>False</code></td><td class='num'><code>5/6</code></td><td class='num'><code>11/11</code></td><td class='num'><code>1/4</code></td><td class='num'><code>False</code></td><td><code>FRAGILE</code></td></tr><tr><td><code>Rothia</code></td><td class='num'><code>-0.276</code></td><td class='num'><code>0.7994</code></td><td class='num'><code>False</code></td><td class='num'><code>2/6</code></td><td class='num'><code>11/11</code></td><td class='num'><code>0/4</code></td><td class='num'><code>False</code></td><td><code>FRAGILE</code></td></tr><tr><td><code>Peptostreptococcus</code></td><td class='num'><code>2.777</code></td><td class='num'><code>4.14e-10</code></td><td class='num'><code>True</code></td><td class='num'><code>6/6</code></td><td class='num'><code>10/10</code></td><td class='num'><code>4/4</code></td><td class='num'><code>True</code></td><td><code>ROBUST</code></td></tr><tr><td><code>Porphyromonas</code></td><td class='num'><code>2.532</code></td><td class='num'><code>2.16e-09</code></td><td class='num'><code>True</code></td><td class='num'><code>6/6</code></td><td class='num'><code>11/11</code></td><td class='num'><code>4/4</code></td><td class='num'><code>True</code></td><td><code>ROBUST</code></td></tr><tr><td><code>Parvimonas</code></td><td class='num'><code>1.918</code></td><td class='num'><code>1.94e-06</code></td><td class='num'><code>True</code></td><td class='num'><code>6/6</code></td><td class='num'><code>11/11</code></td><td class='num'><code>4/4</code></td><td class='num'><code>True</code></td><td><code>ROBUST</code></td></tr><tr><td><code>Fusobacterium</code></td><td class='num'><code>1.530</code></td><td class='num'><code>0.0003</code></td><td class='num'><code>True</code></td><td class='num'><code>6/6</code></td><td class='num'><code>11/11</code></td><td class='num'><code>4/4</code></td><td class='num'><code>True</code></td><td><code>ROBUST</code></td></tr></tbody>
+    </table>
+  </div>
+  <p>Exactly <code>4/18</code> genera satisfied every criterion for <code>ROBUST</code>: <code>Peptostreptococcus</code>, <code>Porphyromonas</code>, <code>Parvimonas</code>, and <code>Fusobacterium</code>. Two genera were labeled <code>CONTEXT_OR_PROXY_DEPENDENT</code> due to single-site LOSO loss of significance (<code>Betaproteobacteria_unclassified</code> on <code>-DF</code>; <code>Anaerococcus</code> on <code>-MDA</code>), <code>3/18</code> were labeled <code>FRAGILE</code> (consistent across 4/4 CLR LOSO folds but missing strict multi-method consensus, including <code>Pasteurellaceae_unclassified</code>), and <code>9/18</code> were labeled <code>ARTIFACT_OR_CONFOUNDED</code> (including the three <code>ANCOM-BC2</code> pseudo-count failures: <code>Succiniclasticum</code>, <code>Alloprevotella</code>, and <code>Sutterella</code>).</p>
+
+  <figure>
+    <img src="figures/fig05_perturbation_verdict_matrix.png" alt="Perturbation stability heatmap and four-tier verdicts for 18 union CRC genera" onclick="openLightbox(this)">
+    <figcaption><strong>Figure 5.</strong> Stage 5 counterfactual perturbation matrix across <code>18</code> union CRC candidate genera: (A) stability across <code>P1</code>-<code>P5</code> checks, <code>ANCOM-BC2 passed_ss</code>, and raw OTU-level replication, and (B) strict four-tier verdict counts.</figcaption>
+  </figure>
+
+  <h2 id="sec6">6. Limitations and Untested Space</h2>
+  <div class="alert">
+    <strong>Pre-modeling blind spots (Stage 01):</strong>
+    <ul><li>No negative extraction blanks are provided in Baxter GLNE007 (Cohort A), so kitome contamination cannot be tested directly inside the CRC cohort.</li>
+<li>Processed 16S OTU/ASV tables do not include raw FASTQ reads for re-verifying chimera filtering, primer trimming, or host-read depletion.</li>
+<li>Baxter GLNE007 lacks sequencing batch/run/flowcell IDs beyond recruitment Site, so within-site technical plate effects remain unobservable.</li>
+<li>Diet, bowel transit time, stool consistency (Bristol score), and detailed antibiotic timing are absent from Baxter GLNE007 public metadata.</li>
+<li>Karstens mock dilution (Cohort C) contains n = 1 extraction blank, preventing prevalence-mode decontam testing on that cohort.</li></ul>
+    <strong>Scientific untested space (Stage 02):</strong>
+    <ul><li>Mechanistic causality between oral-origin pathobionts and colorectal carcinogenesis cannot be established from cross-sectional stool 16S data.</li>
+<li>External independent CRC cohort validation (e.g., Zeller/Wirbel shotgun metagenomics) is not executed in this repository.</li>
+<li>Strain-level resolution and functional metabolic pathways (e.g., fadA, bft toxins, butyrate synthesis) are unobservable from V4 16S OTU tables.</li>
+<li>Optimal recall of decontam frequency mode in high-diversity clinical low-biomass samples requires larger sample sizes than the n = 9 Karstens titration.</li></ul>
+  </div>
+
+  <h2 id="sec7">7. Primary References</h2>
+  <ul>
+    <li>Baxter NT, Ruffin MT 4th, Rogers MAM, Schloss PD. <em>Genome Medicine</em> 2016; 8:37 (<code>PMID 27056827</code>, <code>DOI 10.1186/s13073-016-0290-3</code>).</li>
+    <li>Davis NM, Proctor DM, Holmes SP, Relman DA, Callahan BJ. <em>Microbiome</em> 2018; 6:226 (<code>PMID 30558773</code>, <code>DOI 10.1186/s40168-018-0605-2</code>).</li>
+    <li>Proctor DM et al. <em>Nature Communications</em> 2018; 9:681 (<code>PMID 29445129</code>, <code>DOI 10.1038/s41467-018-02900-1</code>).</li>
+    <li>Karstens L et al. <em>mSystems</em> 2019; 4(4):e00290-19 (<code>PMID 31164453</code>, <code>DOI 10.1128/mSystems.00290-19</code>).</li>
+    <li>Lin H, Peddada SD. <em>Nature Methods</em> 2024; 21:83-91 (<code>PMID 38158428</code>, <code>DOI 10.1038/s41592-023-02092-7</code>).</li>
+    <li>Nearing JT et al. <em>Nature Communications</em> 2022; 13:342 (<code>PMID 35039521</code>, <code>DOI 10.1038/s41467-022-28034-z</code>).</li>
+    <li>Gloor GB et al. <em>Frontiers in Microbiology</em> 2017; 8:2224 (<code>PMID 29187837</code>, <code>DOI 10.3389/fmicb.2017.02224</code>).</li>
+    <li>Salter SJ et al. <em>BMC Biology</em> 2014; 12:87 (<code>PMID 25387460</code>, <code>DOI 10.1186/s12915-014-0087-z</code>).</li>
+    <li>McMurdie PJ, Holmes S. <em>PLoS Computational Biology</em> 2014; 10(4):e1003531 (<code>PMID 24699258</code>, <code>DOI 10.1371/journal.pcbi.1003531</code>).</li>
+    <li>Schloss PD. <em>mSphere</em> 2024; 9(2):e00354-23 (<code>PMID 38251877</code>, <code>DOI 10.1128/msphere.00354-23</code>).</li>
+    <li>Anderson MJ, Walsh DCI. <em>Ecological Monographs</em> 2013; 83(4):557-574 (<code>DOI 10.1890/12-2010.1</code>).</li>
+    <li>Zaneveld JR, McMinds R, Vega Thurber R. <em>Nature Microbiology</em> 2017; 2:17121 (<code>PMID 28836573</code>, <code>DOI 10.1038/nmicrobiol.2017.121</code>).</li>
+  </ul>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="Expanded figure">
+</div>
+<script>
+function openLightbox(el) {
+  document.getElementById('lightbox-img').src = el.src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>

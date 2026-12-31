@@ -1,0 +1,11 @@
+cohort,pillar,check_id,severity,metric,value,notes
+A_Baxter_GLNE007,1,raw_line_endings,MINOR,metadata.tsv CR/LF,"CR=490, LF=0",Classic Mac CR-only line endings normalized via read_tsv_universal_newlines().
+A_Baxter_GLNE007,1,id_join_parity,INFO,meta vs raw_shared overlap,"490/490 (raw_only=0, meta_only=0)","sub_dropped=0, sra_missing=0"
+A_Baxter_GLNE007,2,unit_independence,INFO,unique_patients / dx_consistency,"N=490, n=490, dx_bin_mismatches=0",One fecal sample per unique patient; Dx_Bin maps 1-to-1 to dx.
+A_Baxter_GLNE007,1,sentinel_zero_anthropometrics,MAJOR,Physiologically impossible <=0 anthropometrics,"n_flagged=1, ids=['2495653']","Coerced to NaN before complete-case filtering (2495653:Height=0, 2495653:Weight=0, 2495653:BMI=0)."
+A_Baxter_GLNE007,3,site_dx_confounding,MAJOR,Site x dx Cramer's V,V=0.3944 (p=2.33e-30),Severe multi-center recruitment imbalance; requires Site-adjusted marginal models & LOSO.
+A_Baxter_GLNE007,3,design_rank_vif,INFO,rank(X) vs p / max VIF,"rank=9/9, max_VIF=1.980, complete_n=488/490",Full-rank core design matrix dx + Site + Age + Gender + BMI.
+A_Baxter_GLNE007,4,depth_complexity_outliers,MINOR,QC flagged samples,"low_depth=0, low_comp=13, pca_mad_gt5=0",Flagged (not dropped) for Stage 02 sensitivity. reads_conserved=True.
+B_Davis_Oral,2,protocol_replicate_and_outlier,MAJOR,plate R00 subset vs raw,"raw=767, plate_R00_excl_outlier=569, controls=30","P1104C08703R00 present=True; Extraction.Protocol={'plate': 574, 'tube': 193}; Replicate={'R00': 745, 'R04': 21, '#NAME?': 1} (1 Excel #NAME? coercion)."
+B_Davis_Oral,1,reference_db_overlap,INFO,Salter / HOMD genus overlap,"Davis=300, Salter_hit=125, HOMD_hit=22","salter_col=Genus, homd_col=Genus"
+C_Karstens_Mock,1,mock_dilution_alignment,INFO,map.csv vs phyloseq IDs & mock taxa,"matched=10/10, mock_asvs=21/1414","D0 mock=99.95% (genus=96.82%), D8 mock=19.94%, Blank mock=1.17%."

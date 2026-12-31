@@ -1,0 +1,342 @@
+{
+  "schema_version": "3.0",
+  "stage": "05b_perturbation_battery",
+  "seed": 42,
+  "n_candidates": 18,
+  "n_complete_cases": 488,
+  "n_genera_prev05": 136,
+  "n_genera_prev10": 115,
+  "n_genera_prev20": 92,
+  "n_otus_prev10": 573,
+  "p3_hrnormal_vs_normal": {
+    "n_samples": 172,
+    "n_normal": 122,
+    "n_hr_normal": 50,
+    "n_genera_p05": 7,
+    "n_genera_fdr05": 0
+  },
+  "p4_cancer_fit_spearman": [
+    {
+      "taxon": "Alloprevotella",
+      "n_cancer": 119,
+      "spearman_rho": -0.148523689279448,
+      "p_value": 0.106950024680557,
+      "q_value": 0.320850074041671
+    },
+    {
+      "taxon": "Anaerococcus",
+      "n_cancer": 119,
+      "spearman_rho": 0.0557507127256914,
+      "p_value": 0.547029223826494,
+      "q_value": 0.957472228475572
+    },
+    {
+      "taxon": "Anaerostipes",
+      "n_cancer": 119,
+      "spearman_rho": 0.0058782462775507,
+      "p_value": 0.949409933553629,
+      "q_value": 0.964605645905635
+    },
+    {
+      "taxon": "Betaproteobacteria_unclassified",
+      "n_cancer": 119,
+      "spearman_rho": -0.253997240366215,
+      "p_value": 0.00531324805144849,
+      "q_value": 0.0956384649260728
+    },
+    {
+      "taxon": "Fusobacterium",
+      "n_cancer": 119,
+      "spearman_rho": 0.112092812652639,
+      "p_value": 0.224858288961894,
+      "q_value": 0.454539307236671
+    },
+    {
+      "taxon": "Gemella",
+      "n_cancer": 119,
+      "spearman_rho": 0.0505457928399329,
+      "p_value": 0.585121917401739,
+      "q_value": 0.957472228475572
+    },
+    {
+      "taxon": "Lachnospiraceae_unclassified",
+      "n_cancer": 119,
+      "spearman_rho": 0.0164092135481203,
+      "p_value": 0.859409524438815,
+      "q_value": 0.964605645905635
+    },
+    {
+      "taxon": "Methylobacterium",
+      "n_cancer": 119,
+      "spearman_rho": -0.0122873160068317,
+      "p_value": 0.894486820485978,
+      "q_value": 0.964605645905635
+    },
+    {
+      "taxon": "Mogibacterium",
+      "n_cancer": 119,
+      "spearman_rho": -0.0380945984520301,
+      "p_value": 0.680833527769299,
+      "q_value": 0.964605645905635
+    },
+    {
+      "taxon": "Parvimonas",
+      "n_cancer": 119,
+      "spearman_rho": 0.207701597713626,
+      "p_value": 0.023413510503694,
+      "q_value": 0.105360797266623
+    },
+    {
+      "taxon": "Pasteurellaceae_unclassified",
+      "n_cancer": 119,
+      "spearman_rho": 0.00411120982078394,
+      "p_value": 0.964605645905635,
+      "q_value": 0.964605645905635
+    },
+    {
+      "taxon": "Peptococcus",
+      "n_cancer": 119,
+      "spearman_rho": -0.19754826323422,
+      "p_value": 0.0312778197806755,
+      "q_value": 0.112600151210432
+    },
+    {
+      "taxon": "Peptostreptococcus",
+      "n_cancer": 119,
+      "spearman_rho": 0.209849829535058,
+      "p_value": 0.0219868041329172,
+      "q_value": 0.105360797266623
+    },
+    {
+      "taxon": "Porphyromonas",
+      "n_cancer": 119,
+      "spearman_rho": 0.220102916072507,
+      "p_value": 0.0161605137901118,
+      "q_value": 0.105360797266623
+    },
+    {
+      "taxon": "Rothia",
+      "n_cancer": 119,
+      "spearman_rho": -0.123909868957267,
+      "p_value": 0.179398340766316,
+      "q_value": 0.454539307236671
+    },
+    {
+      "taxon": "Subdoligranulum",
+      "n_cancer": 119,
+      "spearman_rho": -0.0182368137544133,
+      "p_value": 0.843939726776137,
+      "q_value": 0.964605645905635
+    },
+    {
+      "taxon": "Succiniclasticum",
+      "n_cancer": 119,
+      "spearman_rho": 0.0160066427424456,
+      "p_value": 0.862824487901634,
+      "q_value": 0.964605645905635
+    },
+    {
+      "taxon": "Sutterella",
+      "n_cancer": 119,
+      "spearman_rho": 0.111515675745389,
+      "p_value": 0.227269653618336,
+      "q_value": 0.454539307236671
+    }
+  ],
+  "p5_otu_concordance": [
+    {
+      "taxon": "Alloprevotella",
+      "ref_effect": 0.342364331569545,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000889",
+      "best_otu_effect": -0.0831021771385362,
+      "best_otu_p": 0.359885240235794,
+      "best_otu_q": 0.793596789995718,
+      "same_sign": false,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Anaerococcus",
+      "ref_effect": 0.526832720768792,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000498",
+      "best_otu_effect": 0.546108829574917,
+      "best_otu_p": 3.21192974131124e-06,
+      "best_otu_q": 0.000306739290295224,
+      "same_sign": true,
+      "otu_replicated_q05": true
+    },
+    {
+      "taxon": "Anaerostipes",
+      "ref_effect": -0.37821060915003,
+      "n_otus_tested": 2,
+      "best_otu_id": "Otu000008",
+      "best_otu_effect": -0.389034413517345,
+      "best_otu_p": 0.0848803561554136,
+      "best_otu_q": 0.450337445157889,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Betaproteobacteria_unclassified",
+      "ref_effect": -0.548792535833113,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000347",
+      "best_otu_effect": -0.422650772253132,
+      "best_otu_p": 0.0137549184709607,
+      "best_otu_q": 0.202091494457961,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Fusobacterium",
+      "ref_effect": 1.28298808105021,
+      "n_otus_tested": 3,
+      "best_otu_id": "Otu000264",
+      "best_otu_effect": 1.14419712695591,
+      "best_otu_p": 1.38478451420597e-10,
+      "best_otu_q": 1.58696305328004e-08,
+      "same_sign": true,
+      "otu_replicated_q05": true
+    },
+    {
+      "taxon": "Gemella",
+      "ref_effect": 0.353245287829743,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000356",
+      "best_otu_effect": 0.433081459092393,
+      "best_otu_p": 0.0171625455589141,
+      "best_otu_q": 0.21378562185343,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Lachnospiraceae_unclassified",
+      "ref_effect": -0.367239212701804,
+      "n_otus_tested": 60,
+      "best_otu_id": "Otu000482",
+      "best_otu_effect": -0.466383384204933,
+      "best_otu_p": 0.00267209349835756,
+      "best_otu_q": 0.0900652690916989,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Methylobacterium",
+      "ref_effect": -0.332672569687516,
+      "n_otus_tested": 2,
+      "best_otu_id": "Otu000702",
+      "best_otu_effect": -0.188669939856895,
+      "best_otu_p": 0.122590751434258,
+      "best_otu_q": 0.543761917414224,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Mogibacterium",
+      "ref_effect": 0.308498753355884,
+      "n_otus_tested": 2,
+      "best_otu_id": "Otu000643",
+      "best_otu_effect": 0.167981649774703,
+      "best_otu_p": 0.204646302235441,
+      "best_otu_q": 0.670406646395489,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Parvimonas",
+      "ref_effect": 1.18329246822385,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000281",
+      "best_otu_effect": 1.26130843212552,
+      "best_otu_p": 6.23524228987146e-14,
+      "best_otu_q": 1.19093127736545e-11,
+      "same_sign": true,
+      "otu_replicated_q05": true
+    },
+    {
+      "taxon": "Pasteurellaceae_unclassified",
+      "ref_effect": -1.06360648971094,
+      "n_otus_tested": 2,
+      "best_otu_id": "Otu000058",
+      "best_otu_effect": -1.01929202233755,
+      "best_otu_p": 0.00053568872927441,
+      "best_otu_q": 0.0306949641874237,
+      "same_sign": true,
+      "otu_replicated_q05": true
+    },
+    {
+      "taxon": "Peptococcus",
+      "ref_effect": 0.380186346884233,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000224",
+      "best_otu_effect": 0.30978743332663,
+      "best_otu_p": 0.117673113558274,
+      "best_otu_q": 0.542203194194961,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Peptostreptococcus",
+      "ref_effect": 1.36261569199986,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000310",
+      "best_otu_effect": 1.4427127283173,
+      "best_otu_p": 2.63616266973859e-20,
+      "best_otu_q": 1.51052120976021e-17,
+      "same_sign": true,
+      "otu_replicated_q05": true
+    },
+    {
+      "taxon": "Porphyromonas",
+      "ref_effect": 1.77628278246429,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000105",
+      "best_otu_effect": 1.8380250671378,
+      "best_otu_p": 1.8184059457805e-17,
+      "best_otu_q": 5.20973303466112e-15,
+      "same_sign": true,
+      "otu_replicated_q05": true
+    },
+    {
+      "taxon": "Rothia",
+      "ref_effect": -0.534251249117321,
+      "n_otus_tested": 2,
+      "best_otu_id": "Otu000378",
+      "best_otu_effect": -0.456271891511412,
+      "best_otu_p": 0.0106218535452291,
+      "best_otu_q": 0.169064502261564,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Subdoligranulum",
+      "ref_effect": -0.202752167861025,
+      "n_otus_tested": 0,
+      "same_sign": false,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Succiniclasticum",
+      "ref_effect": 0.161925457621699,
+      "n_otus_tested": 1,
+      "best_otu_id": "Otu000134",
+      "best_otu_effect": 0.174924859196569,
+      "best_otu_p": 0.30573777526475,
+      "best_otu_q": 0.739407785389965,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    },
+    {
+      "taxon": "Sutterella",
+      "ref_effect": -0.171065688246504,
+      "n_otus_tested": 2,
+      "best_otu_id": "Otu000263",
+      "best_otu_effect": -0.204019963726131,
+      "best_otu_p": 0.240846691896828,
+      "best_otu_q": 0.690133788035197,
+      "same_sign": true,
+      "otu_replicated_q05": false
+    }
+  ]
+}

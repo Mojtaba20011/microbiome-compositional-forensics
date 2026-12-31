@@ -1,0 +1,543 @@
+{
+  "schema_version": "3.0",
+  "stage": "01_metadata_forensics",
+  "generated_at_utc": "2026-12-31T07:11:38.076815+00:00",
+  "seed": 42,
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 3,
+    "MINOR": 2
+  },
+  "blockers": [],
+  "handoff_items": {
+    "blind_spots": [
+      "No negative extraction blanks are provided in Baxter GLNE007 (Cohort A), so kitome contamination cannot be tested directly inside the CRC cohort.",
+      "Processed 16S OTU/ASV tables do not include raw FASTQ reads for re-verifying chimera filtering, primer trimming, or host-read depletion.",
+      "Baxter GLNE007 lacks sequencing batch/run/flowcell IDs beyond recruitment Site, so within-site technical plate effects remain unobservable.",
+      "Diet, bowel transit time, stool consistency (Bristol score), and detailed antibiotic timing are absent from Baxter GLNE007 public metadata.",
+      "Karstens mock dilution (Cohort C) contains n = 1 extraction blank, preventing prevalence-mode decontam testing on that cohort."
+    ],
+    "counterfactual_qc_questions": [
+      "How much does Site adjustment (adonis2 marginal + strata = Site + Leave-One-Site-Out) attenuate apparent dx variance explained and CRC genus calls in Baxter GLNE007?",
+      "Do beta-diversity differences between normal, adenoma, and cancer reflect centroid shifts or dispersion heterogeneity (Anna Karenina principle)?",
+      "How sensitive are CRC genus discoveries to excluding Abx == 1 (n = 5), low-depth/PCA-outlier samples, and splitting Normal vs High Risk Normal?",
+      "How strongly do ANCOM-BC2 passed_ss sensitivity filtering and Site-stratified permutation nulls shrink false discoveries relative to naive TSS/rarefied Wilcoxon?",
+      "At what DNA dilution step in Karstens (D0-D8) does kitome overtake true ZymoBIOMICS mock reads, and how well does decontam recover mock taxa without false removal?"
+    ]
+  },
+  "cohorts": {
+    "A_Baxter_GLNE007": {
+      "n_samples": 490,
+      "n_unique_patients": 490,
+      "n_complete_covariates": 488,
+      "n_in_subsample": 490,
+      "sub_dropped_samples": [],
+      "n_raw_otus": 9467,
+      "n_genera_total": 308,
+      "n_genera_prev10": 115,
+      "unmapped_raw_otus": 0,
+      "genus_collapse_reads_conserved": true,
+      "total_reads": 20942433,
+      "lib_size_min": 10530,
+      "lib_size_median": 32510.0,
+      "lib_size_max": 430213,
+      "subsample_depth_min": 6344,
+      "subsample_depth_max": 9988,
+      "dx_counts": {
+        "adenoma": 198,
+        "normal": 172,
+        "cancer": 120
+      },
+      "dx_bin_counts": {
+        "Normal": 122,
+        "Cancer": 120,
+        "adv Adenoma": 109,
+        "Adenoma": 89,
+        "High Risk Normal": 50
+      },
+      "site_counts": {
+        "Toronto": 168,
+        "Dana Farber": 120,
+        "U Michigan": 107,
+        "MD Anderson": 95
+      },
+      "site_x_dx": {
+        "adenoma": {
+          "Dana Farber": 32,
+          "MD Anderson": 9,
+          "Toronto": 124,
+          "U Michigan": 33
+        },
+        "cancer": {
+          "Dana Farber": 51,
+          "MD Anderson": 24,
+          "Toronto": 19,
+          "U Michigan": 26
+        },
+        "normal": {
+          "Dana Farber": 37,
+          "MD Anderson": 62,
+          "Toronto": 25,
+          "U Michigan": 48
+        }
+      },
+      "abx_counts": {
+        "0": 485,
+        "1": 5
+      },
+      "missingness": {
+        "Hx_Prev": {
+          "n_missing": 3,
+          "pct": 0.61
+        },
+        "Hx_of_Polyps": {
+          "n_missing": 1,
+          "pct": 0.2
+        },
+        "Smoke": {
+          "n_missing": 6,
+          "pct": 1.22
+        },
+        "Diabetic": {
+          "n_missing": 1,
+          "pct": 0.2
+        },
+        "Height": {
+          "n_missing": 1,
+          "pct": 0.2
+        },
+        "Weight": {
+          "n_missing": 1,
+          "pct": 0.2
+        },
+        "BMI": {
+          "n_missing": 1,
+          "pct": 0.2
+        },
+        "Ethnic": {
+          "n_missing": 4,
+          "pct": 0.82
+        },
+        "NSAID": {
+          "n_missing": 3,
+          "pct": 0.61
+        },
+        "Location": {
+          "n_missing": 420,
+          "pct": 85.71
+        }
+      },
+      "categorical_vs_dx": {
+        "Site": {
+          "chi2_p": 2.3307110147254115e-30,
+          "cramers_v": 0.39443068856603275
+        },
+        "Gender": {
+          "chi2_p": 6.362787564321904e-06,
+          "cramers_v": 0.22099075592781436
+        },
+        "Smoke": {
+          "chi2_p": 5.336985623122188e-05,
+          "cramers_v": 0.20162833475935146
+        },
+        "Diabetic": {
+          "chi2_p": 0.0049020404985901265,
+          "cramers_v": 0.1474819836803208
+        },
+        "NSAID": {
+          "chi2_p": 0.7718957634299866,
+          "cramers_v": 0.032607790576999536
+        },
+        "Abx": {
+          "chi2_p": 0.48326902561330454,
+          "cramers_v": 0.05448017020047644
+        },
+        "Diabetes_Med": {
+          "chi2_p": 0.0030214214813966576,
+          "cramers_v": 0.15388874684204373
+        },
+        "Hx_Prev": {
+          "chi2_p": 9.382184513812508e-26,
+          "cramers_v": 0.4864842644884209
+        },
+        "Hx_of_Polyps": {
+          "chi2_p": 9.535846110300278e-28,
+          "cramers_v": 0.5044478024578061
+        },
+        "Hx_Fam_CRC": {
+          "chi2_p": 0.2109297056353833,
+          "cramers_v": 0.07969918826974752
+        }
+      },
+      "numeric_vs_dx": {
+        "Age": {
+          "kruskal_p": 2.1813844007298205e-15,
+          "epsilon_sq": 0.13453312802242243
+        },
+        "BMI": {
+          "kruskal_p": 0.0005890408213223674,
+          "epsilon_sq": 0.026544392043563788
+        },
+        "fit_result": {
+          "kruskal_p": 2.910552875309981e-48,
+          "epsilon_sq": 0.4454034554786917
+        },
+        "library_size": {
+          "kruskal_p": 0.11887097306455778,
+          "epsilon_sq": 0.004639493363726396
+        },
+        "n_otus_detected": {
+          "kruskal_p": 0.01078346109194361,
+          "epsilon_sq": 0.014495859133424853
+        },
+        "n_genera_detected": {
+          "kruskal_p": 0.02719451742667625,
+          "epsilon_sq": 0.010697083742065322
+        }
+      },
+      "numeric_vs_site": {
+        "Age": {
+          "kruskal_p": 3.633483863416993e-11,
+          "epsilon_sq": 0.10001282841409757
+        },
+        "BMI": {
+          "kruskal_p": 0.010977959928840807,
+          "epsilon_sq": 0.016824080821481107
+        },
+        "fit_result": {
+          "kruskal_p": 0.01255834592406716,
+          "epsilon_sq": 0.016154721578773915
+        },
+        "library_size": {
+          "kruskal_p": 0.36366759036315616,
+          "epsilon_sq": 0.0003849827979762149
+        },
+        "n_otus_detected": {
+          "kruskal_p": 0.0015227797324732092,
+          "epsilon_sq": 0.02546265985906697
+        },
+        "n_genera_detected": {
+          "kruskal_p": 0.4527089893946922,
+          "epsilon_sq": 0.0
+        }
+      },
+      "q05_q95_overlap": {
+        "Age": {
+          "by_dx": {
+            "adenoma": {
+              "q05": 45.0,
+              "q95": 81.0,
+              "min": 30.0,
+              "max": 89.0
+            },
+            "cancer": {
+              "q05": 43.95,
+              "q95": 84.05,
+              "min": 32.0,
+              "max": 88.0
+            },
+            "normal": {
+              "q05": 36.0,
+              "q95": 72.89999999999998,
+              "min": 29.0,
+              "max": 80.0
+            }
+          },
+          "shared_q05_q95": [
+            45.0,
+            72.89999999999998
+          ],
+          "has_overlap": true
+        },
+        "BMI": {
+          "by_dx": {
+            "adenoma": {
+              "q05": 20.09137154,
+              "q95": 34.349718354000004,
+              "min": 16.56300703,
+              "max": 42.84972299
+            },
+            "cancer": {
+              "q05": 21.181713809,
+              "q95": 42.941176467,
+              "min": 16.22783886,
+              "max": 57.46349378
+            },
+            "normal": {
+              "q05": 20.07960128,
+              "q95": 36.272786062499996,
+              "min": 17.52781588,
+              "max": 46.875
+            }
+          },
+          "shared_q05_q95": [
+            21.181713809,
+            34.349718354000004
+          ],
+          "has_overlap": true
+        }
+      },
+      "design_matrix": {
+        "rank": 9,
+        "p": 9,
+        "max_vif": 1.9796,
+        "vifs": {
+          "Age": 1.2357695992518853,
+          "BMI": 1.062274454907437,
+          "dx_cancer": 1.5342426380542162,
+          "dx_normal": 1.7316488457951444,
+          "Site_MD Anderson": 1.5761763164390574,
+          "Site_Toronto": 1.9795933243226533,
+          "Site_U Michigan": 1.5337559154094267,
+          "Gender_m": 1.0853606470479842
+        }
+      },
+      "pca_explained_variance_ratio": [
+        0.0998,
+        0.0647,
+        0.0492,
+        0.0424,
+        0.0377
+      ],
+      "pc_drivers": {
+        "dx": {
+          "PC1_R2": 0.0055,
+          "PC2_R2": 0.0062
+        },
+        "Site": {
+          "PC1_R2": 0.0384,
+          "PC2_R2": 0.0014
+        },
+        "Age": {
+          "PC1_R2": 0.0107,
+          "PC2_R2": 0.0
+        },
+        "Gender": {
+          "PC1_R2": 0.004,
+          "PC2_R2": 0.0186
+        },
+        "BMI": {
+          "PC1_R2": 0.0141,
+          "PC2_R2": 0.0191
+        },
+        "library_size": {
+          "PC1_R2": 0.0001,
+          "PC2_R2": 0.0479
+        },
+        "Abx": {
+          "PC1_R2": 0.0,
+          "PC2_R2": 0.0
+        },
+        "fit_result": {
+          "PC1_R2": 0.0,
+          "PC2_R2": 0.0044
+        }
+      },
+      "qc_flags": {
+        "n_low_depth": 0,
+        "low_depth_ids": [],
+        "n_low_complexity": 13,
+        "n_pca_mad_gt5": 0,
+        "pca_outlier_ids": [],
+        "n_dominant_genus_gt50pct": 12,
+        "max_single_genus_fraction": 0.6836
+      }
+    },
+    "B_Davis_Oral": {
+      "n_samples_raw": 767,
+      "n_taxa_raw": 2420,
+      "total_reads": 18285750,
+      "lib_size_min": 193,
+      "lib_size_median": 24136.0,
+      "lib_size_max": 60899,
+      "sample_or_control_counts": {
+        "True Sample": 734,
+        "Control Sample": 33
+      },
+      "extraction_protocol_counts": {
+        "plate": 574,
+        "tube": 193
+      },
+      "replicate_counts": {
+        "R00": 745,
+        "R04": 21,
+        "#NAME?": 1
+      },
+      "double_pooled_outlier_present": true,
+      "n_plate_r00_excl_outlier": 569,
+      "n_plate_r00_controls": 30,
+      "n_unique_plates_in_plate_r00": 6,
+      "concentration_column": "quant_reading",
+      "quant_reading_missing": 0,
+      "quant_reading_positive": 767,
+      "salter_db_cols": [
+        "Instance",
+        "Class",
+        "Order",
+        "Family",
+        "Genus",
+        "Species",
+        "Reference",
+        "Processed alongside",
+        "Primers used",
+        "DNA Extraction kit",
+        "Known to be found in"
+      ],
+      "salter_db_rows": 463,
+      "homd_db_cols": [
+        "Instance",
+        "Class",
+        "Order",
+        "Family",
+        "Genus",
+        "Species",
+        "imaged_in_reference",
+        "imaged_in",
+        "sublocation",
+        "genus_also_found_in"
+      ],
+      "homd_db_rows": 40,
+      "n_davis_genera": 300,
+      "n_salter_genus_overlap": 125,
+      "n_homd_genus_overlap": 22
+    },
+    "C_Karstens_Mock": {
+      "n_samples": 10,
+      "n_taxa": 1414,
+      "n_mock_genus_asvs": 21,
+      "map_ids_exact_match": true,
+      "dilution_summary": [
+        {
+          "sample_id": "Blank",
+          "sample_desc": "Urine Extraction Blank",
+          "description": "Blank",
+          "dna_conc": 10.5,
+          "is_neg": true,
+          "library_size": 189779,
+          "observed_asvs": 665,
+          "mock_genus_reads": 7174,
+          "mock_genus_pct": 3.78,
+          "mock_exact9_reads": 2226,
+          "mock_exact9_pct": 1.17
+        },
+        {
+          "sample_id": "D0",
+          "sample_desc": "MC_Neat",
+          "description": "Mock",
+          "dna_conc": 138.8,
+          "is_neg": false,
+          "library_size": 251419,
+          "observed_asvs": 18,
+          "mock_genus_reads": 243434,
+          "mock_genus_pct": 96.82,
+          "mock_exact9_reads": 251293,
+          "mock_exact9_pct": 99.95
+        },
+        {
+          "sample_id": "D1",
+          "sample_desc": "MC_1:3",
+          "description": "Mock",
+          "dna_conc": 109.2,
+          "is_neg": false,
+          "library_size": 172915,
+          "observed_asvs": 20,
+          "mock_genus_reads": 169112,
+          "mock_genus_pct": 97.8,
+          "mock_exact9_reads": 172675,
+          "mock_exact9_pct": 99.86
+        },
+        {
+          "sample_id": "D2",
+          "sample_desc": "MC_1:9",
+          "description": "Mock",
+          "dna_conc": 105.8,
+          "is_neg": false,
+          "library_size": 250861,
+          "observed_asvs": 114,
+          "mock_genus_reads": 240610,
+          "mock_genus_pct": 95.91,
+          "mock_exact9_reads": 246351,
+          "mock_exact9_pct": 98.2
+        },
+        {
+          "sample_id": "D3",
+          "sample_desc": "MC_1:27",
+          "description": "Mock",
+          "dna_conc": 60.6,
+          "is_neg": false,
+          "library_size": 247581,
+          "observed_asvs": 172,
+          "mock_genus_reads": 231021,
+          "mock_genus_pct": 93.31,
+          "mock_exact9_reads": 236552,
+          "mock_exact9_pct": 95.55
+        },
+        {
+          "sample_id": "D4",
+          "sample_desc": "MC_1:81",
+          "description": "Mock",
+          "dna_conc": 34.9,
+          "is_neg": false,
+          "library_size": 216341,
+          "observed_asvs": 262,
+          "mock_genus_reads": 188666,
+          "mock_genus_pct": 87.21,
+          "mock_exact9_reads": 190476,
+          "mock_exact9_pct": 88.04
+        },
+        {
+          "sample_id": "D5",
+          "sample_desc": "MC_1:243",
+          "description": "Mock",
+          "dna_conc": 22.6,
+          "is_neg": false,
+          "library_size": 136081,
+          "observed_asvs": 312,
+          "mock_genus_reads": 96772,
+          "mock_genus_pct": 71.11,
+          "mock_exact9_reads": 98164,
+          "mock_exact9_pct": 72.14
+        },
+        {
+          "sample_id": "D6",
+          "sample_desc": "MC_1:729",
+          "description": "Mock",
+          "dna_conc": 20.0,
+          "is_neg": false,
+          "library_size": 128053,
+          "observed_asvs": 381,
+          "mock_genus_reads": 45376,
+          "mock_genus_pct": 35.44,
+          "mock_exact9_reads": 45482,
+          "mock_exact9_pct": 35.52
+        },
+        {
+          "sample_id": "D7",
+          "sample_desc": "MC_1:2187",
+          "description": "Mock",
+          "dna_conc": 11.4,
+          "is_neg": false,
+          "library_size": 41071,
+          "observed_asvs": 147,
+          "mock_genus_reads": 18542,
+          "mock_genus_pct": 45.15,
+          "mock_exact9_reads": 18166,
+          "mock_exact9_pct": 44.23
+        },
+        {
+          "sample_id": "D8",
+          "sample_desc": "MC_1:6561",
+          "description": "Mock",
+          "dna_conc": 13.8,
+          "is_neg": false,
+          "library_size": 40927,
+          "observed_asvs": 193,
+          "mock_genus_reads": 8568,
+          "mock_genus_pct": 20.93,
+          "mock_exact9_reads": 8159,
+          "mock_exact9_pct": 19.94
+        }
+      ]
+    }
+  }
+}

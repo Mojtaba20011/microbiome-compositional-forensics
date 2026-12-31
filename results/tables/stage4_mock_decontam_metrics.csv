@@ -1,0 +1,7 @@
+strategy,n_taxa_evaluated,n_flagged,TP_contam,FN_contam,FP_mock_removed,TN_mock_kept,precision,recall,f1_score,specificity_mock
+decontam_freq_0.1,946,34,34,903,0,9,1,0.0363,0.07,1
+decontam_freq_0.3,946,158,158,779,0,9,1,0.1686,0.2886,1
+decontam_freq_0.5,946,246,246,691,0,9,1,0.2625,0.4159,1
+naive_relabund_0.1pct,946,580,580,357,0,9,1,0.619,0.7647,1
+naive_relabund_1pct,946,918,918,19,0,9,1,0.9797,0.9898,1
+naive_blank_subtraction,946,197,194,743,3,6,0.9848,0.207,0.3422,0.6667

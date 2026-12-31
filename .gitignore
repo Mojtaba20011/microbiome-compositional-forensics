@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw / processed data binaries (reproducible via src/00_fetch_data.py)
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+*.rds
+*.rds.gz
+*.Rdata
+*.RData
+*.rda
+*.parquet
+*.biom
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/manifest_sha256.json
+data/processed/*
+!data/processed/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Internal oral-defense / Reviewer #2 notes (local-only)
+*reviewer2_critic_report*.md

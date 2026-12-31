@@ -1,0 +1,229 @@
+{
+  "schema_version": "3.0",
+  "stage": "03_compositional_da_and_nulls",
+  "seed": 42,
+  "n_samples_complete": 488,
+  "n_genera_tested": 115,
+  "n_nonzero_sub_taxa": 87,
+  "B_fast_null": 50,
+  "B_heavy_null": 20,
+  "method_summary": [
+    {
+      "contrast": "adenoma_vs_normal",
+      "method": "ALDEx2_GLM_Adjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 1,
+      "n_fdr_lt_05": 0
+    },
+    {
+      "contrast": "adenoma_vs_normal",
+      "method": "ANCOMBC2_Adjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 13,
+      "n_fdr_lt_05": 7,
+      "n_fdr_lt_05_passed_ss": 0
+    },
+    {
+      "contrast": "adenoma_vs_normal",
+      "method": "CLR_OLS_Adjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 5,
+      "n_fdr_lt_05": 0
+    },
+    {
+      "contrast": "adenoma_vs_normal",
+      "method": "CLR_OLS_Unadjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 10,
+      "n_fdr_lt_05": 0
+    },
+    {
+      "contrast": "adenoma_vs_normal",
+      "method": "Rarefied_Wilcoxon",
+      "n_tested": 115,
+      "n_p_lt_05": 8,
+      "n_fdr_lt_05": 0
+    },
+    {
+      "contrast": "adenoma_vs_normal",
+      "method": "TSS_Wilcoxon_Naive",
+      "n_tested": 115,
+      "n_p_lt_05": 11,
+      "n_fdr_lt_05": 0
+    },
+    {
+      "contrast": "cancer_vs_normal",
+      "method": "ALDEx2_GLM_Adjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 12,
+      "n_fdr_lt_05": 5
+    },
+    {
+      "contrast": "cancer_vs_normal",
+      "method": "ANCOMBC2_Adjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 17,
+      "n_fdr_lt_05": 8,
+      "n_fdr_lt_05_passed_ss": 5
+    },
+    {
+      "contrast": "cancer_vs_normal",
+      "method": "CLR_OLS_Adjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 22,
+      "n_fdr_lt_05": 9
+    },
+    {
+      "contrast": "cancer_vs_normal",
+      "method": "CLR_OLS_Unadjusted",
+      "n_tested": 115,
+      "n_p_lt_05": 27,
+      "n_fdr_lt_05": 11
+    },
+    {
+      "contrast": "cancer_vs_normal",
+      "method": "Rarefied_Wilcoxon",
+      "n_tested": 115,
+      "n_p_lt_05": 21,
+      "n_fdr_lt_05": 8
+    },
+    {
+      "contrast": "cancer_vs_normal",
+      "method": "TSS_Wilcoxon_Naive",
+      "n_tested": 115,
+      "n_p_lt_05": 23,
+      "n_fdr_lt_05": 9
+    }
+  ],
+  "null_summary": [
+    {
+      "method": "ALDEx2_GLM_Adjusted",
+      "note": "B=20, mc.samples=64",
+      "B": 20,
+      "median_fdr05": 0,
+      "mean_fdr05": 0,
+      "max_fdr05": 0,
+      "mean_fpr_p05": 0.0191
+    },
+    {
+      "method": "ANCOMBC2_Adjusted",
+      "note": "B=20, struc_zero=FALSE, pseudo_sens=TRUE",
+      "B": 20,
+      "median_fdr05": 5,
+      "mean_fdr05": 4.6,
+      "max_fdr05": 10,
+      "median_fdr05_passed_ss": 0,
+      "mean_fpr_p05": 0.1322
+    },
+    {
+      "method": "CLR_OLS_Adjusted",
+      "note": "B=50",
+      "B": 50,
+      "median_fdr05": 0,
+      "mean_fdr05": 0,
+      "max_fdr05": 0,
+      "mean_fpr_p05": 0.0438
+    },
+    {
+      "method": "CLR_OLS_Unadjusted",
+      "note": "B=50",
+      "B": 50,
+      "median_fdr05": 0,
+      "mean_fdr05": 0.04,
+      "max_fdr05": 1,
+      "mean_fpr_p05": 0.0607
+    },
+    {
+      "method": "Rarefied_Wilcoxon",
+      "note": "B=50",
+      "B": 50,
+      "median_fdr05": 0,
+      "mean_fdr05": 0,
+      "max_fdr05": 0,
+      "mean_fpr_p05": 0.04
+    },
+    {
+      "method": "TSS_Wilcoxon_Naive",
+      "note": "B=50",
+      "B": 50,
+      "median_fdr05": 0,
+      "mean_fdr05": 0.02,
+      "max_fdr05": 1,
+      "mean_fpr_p05": 0.0558
+    }
+  ],
+  "ancombc2_cancer_hits": [
+    {
+      "taxon": "Peptostreptococcus",
+      "effect": 2.776951209097744,
+      "p_value": 3.595826883329154e-12,
+      "q_value": 4.135200915828527e-10,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": true
+    },
+    {
+      "taxon": "Porphyromonas",
+      "effect": 2.5321929634804405,
+      "p_value": 3.763045818364969e-11,
+      "q_value": 2.163751345559857e-09,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": true
+    },
+    {
+      "taxon": "Parvimonas",
+      "effect": 1.9180125129139267,
+      "p_value": 5.0508249378012806e-08,
+      "q_value": 1.9361495594904912e-06,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": true
+    },
+    {
+      "taxon": "Fusobacterium",
+      "effect": 1.5299882624535046,
+      "p_value": 1.0223259017898962e-05,
+      "q_value": 0.00029391869676459513,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": true
+    },
+    {
+      "taxon": "Succiniclasticum",
+      "effect": 1.4866360054103078,
+      "p_value": 7.455713280827834e-05,
+      "q_value": 0.001714814054590402,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": false
+    },
+    {
+      "taxon": "Pasteurellaceae_unclassified",
+      "effect": -1.1445933905206631,
+      "p_value": 0.00047939383663296055,
+      "q_value": 0.00918838186879841,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": true
+    },
+    {
+      "taxon": "Alloprevotella",
+      "effect": 1.1323561403358264,
+      "p_value": 0.0015372048027646073,
+      "q_value": 0.025254078902561403,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": false
+    },
+    {
+      "taxon": "Sutterella",
+      "effect": -1.0439234370761548,
+      "p_value": 0.002132960916463458,
+      "q_value": 0.030661313174162205,
+      "method": "ANCOMBC2_Adjusted",
+      "contrast": "cancer_vs_normal",
+      "passed_ss": false
+    }
+  ]
+}

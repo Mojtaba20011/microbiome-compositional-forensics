@@ -1,0 +1,2283 @@
+{
+  "schema_version": "3.0",
+  "stage": "03_reviewer2_critic",
+  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\microbiome-compositional-forensics",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "handoff_items": {
+    "tracked_file_sha256": {
+      ".github/workflows/ci.yml": "7edbab713c424ddfc2be24ce50d69295d13642513ff03d9831aef0606359fa02",
+      ".github/workflows/pages.yml": "68884e39c5ddee70f7398966d5e6fcaa176d7a33f55bd58105d997cfbea672c9",
+      "docs/DATA_PROVENANCE_AND_LICENSE.md": "e59239f23ad1762d707de10c4691c1dafd07f9dfb9cd416f958db3467589225b",
+      "docs/LITERATURE_AND_RESOURCES.md": "9bc7603667675a636e295c126900689764b16040aa6222abf3e2c3b984d2becd",
+      "docs/STUDY_DESIGN.md": "21d9afc290b936cce11c55704200aed5bb5f8890354dd3fcbe1cfe25b6276527",
+      "environment.yml": "e621764f14cb5c86a2b4f1545b42cd3a2ee73eabfe641726db22a96faf13aab3",
+      "README.md": "b031fbceab21457d887aa57cde0b6d61bcfc7be23797b370dee91710b06d5b66",
+      "requirements.txt": "6a56e1200f34c1bca71464682ff1c682890b8138401ec08ee560841aa9a0f87a",
+      "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/figures/fig01_metadata_and_site_confounding.png": "5c4b6716c0973042d8368c39504d96705e6b720f553421428d991b8c5cafd6fb",
+      "results/figures/fig01_metadata_and_site_confounding.svg": "34b25b4c18e29205a4aa2c84fbb6068f61bc263294f41574b6163fe0624473c6",
+      "results/figures/fig02_permanova_vs_betadisper.png": "c5a9cb7c82ac6a5b95662278842e6164526382d5108c48846c6c3b51cc2bc590",
+      "results/figures/fig02_permanova_vs_betadisper.svg": "fa0b69e7c17909c0a27dedbf47e9dafe02cfa5a9c9d47cbf26d3a073d9a6fa44",
+      "results/figures/fig03_compositional_da_and_nulls.png": "bf0065866ae4ec9d7c18ef786d7d0b78281b7509cfd0458eb66cca85733dbc9b",
+      "results/figures/fig03_compositional_da_and_nulls.svg": "69c321a218b82a85409c6a2679e24e1388985eddcbf6def940e0de8df0fd76c1",
+      "results/figures/fig04_decontam_kitome_benchmark.png": "be71674031f2608ae06697e1923c702a918571e1cafd2f13ce389f4247e84e0d",
+      "results/figures/fig04_decontam_kitome_benchmark.svg": "18a0d735a744d682c8bcbed43cb5e1d72a3a7df5c234976e2a265f3eb4b719b4",
+      "results/figures/fig05_perturbation_verdict_matrix.png": "b5021deab3ac47dae1d633b6b9695e371da7d10dc2bbb06840e8675058cf6a95",
+      "results/figures/fig05_perturbation_verdict_matrix.svg": "67ea16b7ccc6d236d1e66a5129ec75abe4882c80765790934480b4d6d8d6f59b",
+      "results/report.html": "da03531de177554f283891bd2b4d8625d963c7cc620d88a56a6cf7397e9b08f8",
+      "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/tables/key_metrics.json": "64567b316d54592b2b488b4bc0f47d743fde9ccf0ed53c26b02c317e74f0bfc0",
+      "results/tables/stage2_beta_summary.json": "3440e85cc9282422463b6613f4cac74a938987f257acfa160fcf30c3c32ba6a6",
+      "results/tables/stage2_betadisper_summary.csv": "7b5e129f831a241e5a0d6b95d86c446b482f9b1f2bcafec1e0acfb1f570299bb",
+      "results/tables/stage2_ordination_coords.csv": "8f11949c2888c8a6e4ddcf9feadead1b8ef14d2c0bb558d3c344c82fb54e9285",
+      "results/tables/stage2_permanova_summary.csv": "385b1ac19ecf5fe70f50d21d1baf37c4c9d14ae700147d298f32193ba4a6d81d",
+      "results/tables/stage3_ancombc2_results.csv": "308d5618b5ae48b4f347e92b43f7446110a6ecdd0a554270ab392aa12b75180a",
+      "results/tables/stage3_da_all_methods.csv": "326d591a0ba458a8c1b60515f2c7232f8c0dffc114daa7bc853350178f9db741",
+      "results/tables/stage3_da_effect_spearman.csv": "aafdad53acf351624f953c01c83763eebef53558c17153a21e53be61aeb07ae1",
+      "results/tables/stage3_da_jaccard_matrix.csv": "7bf5f976e266b109659a58497710e97c1cca59ff27486c2084f3c833107fcf69",
+      "results/tables/stage3_da_method_summary.csv": "1a9e50a975c22b65ac8efc84a629da724f67d38453ba007e783a1b586027b904",
+      "results/tables/stage3_da_summary.json": "8b7dc5761b2768f5f0bdca8981140f525062b17e1b8b8c336745b73da9236824",
+      "results/tables/stage3_null_calibration.csv": "518230a7afd991fddb4037f6fa6b492dab94bc308211e594bb7bbd5d96245e5e",
+      "results/tables/stage3_null_summary.csv": "2727bb337ed3f8398eb833a9b06c00c4dfa4314554fc34c3cc3c8dba04395764",
+      "results/tables/stage4_decontam_summary.json": "ad20c0251e2c4b9b50c60069dda2d25e7b2f0b4c9f0f747e551a36beed4fe6e9",
+      "results/tables/stage4_mock_decontam_metrics.csv": "9cead9a5a8674c4e34b145650828ea56e3ba21b253b647bb2575d70f23238034",
+      "results/tables/stage4_mock_dilution_curve.csv": "8f0b29c9d8bae9b7878ae0bc643ac517ad34603724e0f67eaffc3b2542cb66e9",
+      "results/tables/stage4_mock_postclean_curve.csv": "92c3b1bd03a118f353fe4b561c8fc3ce7cca773d7c24d8ab14892a17472190ed",
+      "results/tables/stage4_oral_decontam_benchmark.csv": "5e4eea6d083fb926440f39e24fd5ae2c164eae28cab63f0fbb1f359d7ec8fef8",
+      "results/tables/stage5_cancer_fit_spearman.csv": "525ca422faa84a69d90d329f3751fa630e341f703674a352e83588fca396512d",
+      "results/tables/stage5_otu_concordance.csv": "b01c41ca65e12eda4573de0f63a48f3f245a44f0e79a655160b710dfc7fe8883",
+      "results/tables/stage5_perturbation_matrix.csv": "548e172eac5dcd08a805710f0869c9f87ed6e8445cd89650c2c71e2b91a2ae38",
+      "results/tables/stage5_perturbation_summary.json": "f64b3102922b85bc943b5212113e3615fccbd66db18da2cd277a9c2badfb528c",
+      "results/tables/stage5_perturbation_verdicts.csv": "a2eb09043d50ae83af059b403dbe3e8621ca6e55ec6152cc55d848f0b518cdd7",
+      "src/00_fetch_data.py": "2a0e3a1f5a03caba41274df4c6214221eb6d3a5eb6aaf0859df28a64fc3d10f8",
+      "src/00b_stage0_5_env_and_inspect.py": "8152c41d06884f6e204ca1af2782ab18228ee1d2d0707ec96135c8036239be4f",
+      "src/00c_verify_r_env.R": "755ee82ee5f1051429f4205d83fc23a4d674c1081055f72169f577043f2c667c",
+      "src/01_metadata_forensics.py": "ff2234cf824ad7df556871354ce4a39bf2725d0b36a9be639a0092ffcad56570",
+      "src/01b_export_rdata_tables.R": "8f9ef7f48526fc14cef18baef33dd3b035c99ff9d9bb08b6c8aebc0be35bfd5f",
+      "src/02_beta_diversity_and_dispersion.R": "b15cb0bb1d3344cbea070fd0a753c111f297f91eaa0870231d7c6eac0f7318bc",
+      "src/03_compositional_da_and_nulls.R": "b8476570237ca759adaf9783e2b45d20449b8b15cc2b82bcea43e805f02530da",
+      "src/04_decontam_kitome_audit.R": "f9f2270d6d0cb592e24bea6584f8cd2ff7fd3ad4c18e05194d4214adc138e73d",
+      "src/05_hypothesis_audit_and_figures.py": "72606fe801c27d19f47797fbb316b1c3981b6c3a8ecf5f1a9c232d8940a7acbb",
+      "src/05b_perturbation_battery.R": "fde31fb5f4601f061df4d95db8857139cf6c9a4ce08eaf4228fb37054c11a2b7",
+      "src/06_build_report.py": "e60f3ec416c5a50defb4c4cf136e079cffb2c0365532b8de4f7f40bdd6f890b0",
+      "src/microbiome_utils.py": "af8b83cfb0ab733d18b5322c0e16ca9c2691f2500f932d609c10f1ea1c2d7a69",
+      "src/reconcile_numbers.py": "e7afa44d26a26b371f7e4648e24356662c34bf4719ceb558c323c281a5032223",
+      "tests/test_smoke.py": "4fb1c8e0ffa54cccf2e869635e9f9dfbb137bdd8483310287b671d6b0ef4f98d"
+    },
+    "unresolved_blockers": 0
+  },
+  "discovered_audit_ledgers": {
+    "stage1_forensics": [
+      "results/audits/metadata_forensics_report.json"
+    ],
+    "stage2_hypothesis": [
+      "results/audits/hypothesis_audit_report.json"
+    ],
+    "critic_reports": [
+      "results/audits/reviewer2_critic_report.md"
+    ]
+  },
+  "issues": [],
+  "figure_format_audit": {
+    "fig01_metadata_and_site_confounding": {
+      "png_kb": 233.4,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig02_permanova_vs_betadisper": {
+      "png_kb": 523.0,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig03_compositional_da_and_nulls": {
+      "png_kb": 349.2,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig04_decontam_kitome_benchmark": {
+      "png_kb": 318.3,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig05_perturbation_verdict_matrix": {
+      "png_kb": 411.1,
+      "has_svg": true,
+      "has_pdf": false
+    }
+  },
+  "table_sha256_prefix16": {
+    "key_metrics.json": "64567b316d54592b",
+    "stage2_beta_summary.json": "3440e85cc9282422",
+    "stage2_betadisper_summary.csv": "7b5e129f831a241e",
+    "stage2_ordination_coords.csv": "8f11949c2888c8a6",
+    "stage2_permanova_summary.csv": "385b1ac19ecf5fe7",
+    "stage3_ancombc2_results.csv": "308d5618b5ae48b4",
+    "stage3_da_all_methods.csv": "326d591a0ba458a8",
+    "stage3_da_effect_spearman.csv": "aafdad53acf35162",
+    "stage3_da_jaccard_matrix.csv": "7bf5f976e266b109",
+    "stage3_da_method_summary.csv": "1a9e50a975c22b65",
+    "stage3_da_summary.json": "8b7dc5761b2768f5",
+    "stage3_null_calibration.csv": "518230a7afd991fd",
+    "stage3_null_summary.csv": "2727bb337ed3f839",
+    "stage4_decontam_summary.json": "ad20c0251e2c4b9b",
+    "stage4_mock_decontam_metrics.csv": "9cead9a5a8674c4e",
+    "stage4_mock_dilution_curve.csv": "8f0b29c9d8bae9b7",
+    "stage4_mock_postclean_curve.csv": "92c3b1bd03a118f3",
+    "stage4_oral_decontam_benchmark.csv": "5e4eea6d083fb926",
+    "stage5_cancer_fit_spearman.csv": "525ca422faa84a69",
+    "stage5_otu_concordance.csv": "b01c41ca65e12eda",
+    "stage5_perturbation_matrix.csv": "548e172eac5dcd08",
+    "stage5_perturbation_summary.json": "f64b3102922b85bc",
+    "stage5_perturbation_verdicts.csv": "a2eb09043d50ae83"
+  },
+  "tracked_file_sha256": {
+    ".github/workflows/ci.yml": "7edbab713c424ddfc2be24ce50d69295d13642513ff03d9831aef0606359fa02",
+    ".github/workflows/pages.yml": "68884e39c5ddee70f7398966d5e6fcaa176d7a33f55bd58105d997cfbea672c9",
+    "docs/DATA_PROVENANCE_AND_LICENSE.md": "e59239f23ad1762d707de10c4691c1dafd07f9dfb9cd416f958db3467589225b",
+    "docs/LITERATURE_AND_RESOURCES.md": "9bc7603667675a636e295c126900689764b16040aa6222abf3e2c3b984d2becd",
+    "docs/STUDY_DESIGN.md": "21d9afc290b936cce11c55704200aed5bb5f8890354dd3fcbe1cfe25b6276527",
+    "environment.yml": "e621764f14cb5c86a2b4f1545b42cd3a2ee73eabfe641726db22a96faf13aab3",
+    "README.md": "b031fbceab21457d887aa57cde0b6d61bcfc7be23797b370dee91710b06d5b66",
+    "requirements.txt": "6a56e1200f34c1bca71464682ff1c682890b8138401ec08ee560841aa9a0f87a",
+    "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/figures/fig01_metadata_and_site_confounding.png": "5c4b6716c0973042d8368c39504d96705e6b720f553421428d991b8c5cafd6fb",
+    "results/figures/fig01_metadata_and_site_confounding.svg": "34b25b4c18e29205a4aa2c84fbb6068f61bc263294f41574b6163fe0624473c6",
+    "results/figures/fig02_permanova_vs_betadisper.png": "c5a9cb7c82ac6a5b95662278842e6164526382d5108c48846c6c3b51cc2bc590",
+    "results/figures/fig02_permanova_vs_betadisper.svg": "fa0b69e7c17909c0a27dedbf47e9dafe02cfa5a9c9d47cbf26d3a073d9a6fa44",
+    "results/figures/fig03_compositional_da_and_nulls.png": "bf0065866ae4ec9d7c18ef786d7d0b78281b7509cfd0458eb66cca85733dbc9b",
+    "results/figures/fig03_compositional_da_and_nulls.svg": "69c321a218b82a85409c6a2679e24e1388985eddcbf6def940e0de8df0fd76c1",
+    "results/figures/fig04_decontam_kitome_benchmark.png": "be71674031f2608ae06697e1923c702a918571e1cafd2f13ce389f4247e84e0d",
+    "results/figures/fig04_decontam_kitome_benchmark.svg": "18a0d735a744d682c8bcbed43cb5e1d72a3a7df5c234976e2a265f3eb4b719b4",
+    "results/figures/fig05_perturbation_verdict_matrix.png": "b5021deab3ac47dae1d633b6b9695e371da7d10dc2bbb06840e8675058cf6a95",
+    "results/figures/fig05_perturbation_verdict_matrix.svg": "67ea16b7ccc6d236d1e66a5129ec75abe4882c80765790934480b4d6d8d6f59b",
+    "results/report.html": "da03531de177554f283891bd2b4d8625d963c7cc620d88a56a6cf7397e9b08f8",
+    "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tables/key_metrics.json": "64567b316d54592b2b488b4bc0f47d743fde9ccf0ed53c26b02c317e74f0bfc0",
+    "results/tables/stage2_beta_summary.json": "3440e85cc9282422463b6613f4cac74a938987f257acfa160fcf30c3c32ba6a6",
+    "results/tables/stage2_betadisper_summary.csv": "7b5e129f831a241e5a0d6b95d86c446b482f9b1f2bcafec1e0acfb1f570299bb",
+    "results/tables/stage2_ordination_coords.csv": "8f11949c2888c8a6e4ddcf9feadead1b8ef14d2c0bb558d3c344c82fb54e9285",
+    "results/tables/stage2_permanova_summary.csv": "385b1ac19ecf5fe70f50d21d1baf37c4c9d14ae700147d298f32193ba4a6d81d",
+    "results/tables/stage3_ancombc2_results.csv": "308d5618b5ae48b4f347e92b43f7446110a6ecdd0a554270ab392aa12b75180a",
+    "results/tables/stage3_da_all_methods.csv": "326d591a0ba458a8c1b60515f2c7232f8c0dffc114daa7bc853350178f9db741",
+    "results/tables/stage3_da_effect_spearman.csv": "aafdad53acf351624f953c01c83763eebef53558c17153a21e53be61aeb07ae1",
+    "results/tables/stage3_da_jaccard_matrix.csv": "7bf5f976e266b109659a58497710e97c1cca59ff27486c2084f3c833107fcf69",
+    "results/tables/stage3_da_method_summary.csv": "1a9e50a975c22b65ac8efc84a629da724f67d38453ba007e783a1b586027b904",
+    "results/tables/stage3_da_summary.json": "8b7dc5761b2768f5f0bdca8981140f525062b17e1b8b8c336745b73da9236824",
+    "results/tables/stage3_null_calibration.csv": "518230a7afd991fddb4037f6fa6b492dab94bc308211e594bb7bbd5d96245e5e",
+    "results/tables/stage3_null_summary.csv": "2727bb337ed3f8398eb833a9b06c00c4dfa4314554fc34c3cc3c8dba04395764",
+    "results/tables/stage4_decontam_summary.json": "ad20c0251e2c4b9b50c60069dda2d25e7b2f0b4c9f0f747e551a36beed4fe6e9",
+    "results/tables/stage4_mock_decontam_metrics.csv": "9cead9a5a8674c4e34b145650828ea56e3ba21b253b647bb2575d70f23238034",
+    "results/tables/stage4_mock_dilution_curve.csv": "8f0b29c9d8bae9b7878ae0bc643ac517ad34603724e0f67eaffc3b2542cb66e9",
+    "results/tables/stage4_mock_postclean_curve.csv": "92c3b1bd03a118f353fe4b561c8fc3ce7cca773d7c24d8ab14892a17472190ed",
+    "results/tables/stage4_oral_decontam_benchmark.csv": "5e4eea6d083fb926440f39e24fd5ae2c164eae28cab63f0fbb1f359d7ec8fef8",
+    "results/tables/stage5_cancer_fit_spearman.csv": "525ca422faa84a69d90d329f3751fa630e341f703674a352e83588fca396512d",
+    "results/tables/stage5_otu_concordance.csv": "b01c41ca65e12eda4573de0f63a48f3f245a44f0e79a655160b710dfc7fe8883",
+    "results/tables/stage5_perturbation_matrix.csv": "548e172eac5dcd08a805710f0869c9f87ed6e8445cd89650c2c71e2b91a2ae38",
+    "results/tables/stage5_perturbation_summary.json": "f64b3102922b85bc943b5212113e3615fccbd66db18da2cd277a9c2badfb528c",
+    "results/tables/stage5_perturbation_verdicts.csv": "a2eb09043d50ae83af059b403dbe3e8621ca6e55ec6152cc55d848f0b518cdd7",
+    "src/00_fetch_data.py": "2a0e3a1f5a03caba41274df4c6214221eb6d3a5eb6aaf0859df28a64fc3d10f8",
+    "src/00b_stage0_5_env_and_inspect.py": "8152c41d06884f6e204ca1af2782ab18228ee1d2d0707ec96135c8036239be4f",
+    "src/00c_verify_r_env.R": "755ee82ee5f1051429f4205d83fc23a4d674c1081055f72169f577043f2c667c",
+    "src/01_metadata_forensics.py": "ff2234cf824ad7df556871354ce4a39bf2725d0b36a9be639a0092ffcad56570",
+    "src/01b_export_rdata_tables.R": "8f9ef7f48526fc14cef18baef33dd3b035c99ff9d9bb08b6c8aebc0be35bfd5f",
+    "src/02_beta_diversity_and_dispersion.R": "b15cb0bb1d3344cbea070fd0a753c111f297f91eaa0870231d7c6eac0f7318bc",
+    "src/03_compositional_da_and_nulls.R": "b8476570237ca759adaf9783e2b45d20449b8b15cc2b82bcea43e805f02530da",
+    "src/04_decontam_kitome_audit.R": "f9f2270d6d0cb592e24bea6584f8cd2ff7fd3ad4c18e05194d4214adc138e73d",
+    "src/05_hypothesis_audit_and_figures.py": "72606fe801c27d19f47797fbb316b1c3981b6c3a8ecf5f1a9c232d8940a7acbb",
+    "src/05b_perturbation_battery.R": "fde31fb5f4601f061df4d95db8857139cf6c9a4ce08eaf4228fb37054c11a2b7",
+    "src/06_build_report.py": "e60f3ec416c5a50defb4c4cf136e079cffb2c0365532b8de4f7f40bdd6f890b0",
+    "src/microbiome_utils.py": "af8b83cfb0ab733d18b5322c0e16ca9c2691f2500f932d609c10f1ea1c2d7a69",
+    "src/reconcile_numbers.py": "e7afa44d26a26b371f7e4648e24356662c34bf4719ceb558c323c281a5032223",
+    "tests/test_smoke.py": "4fb1c8e0ffa54cccf2e869635e9f9dfbb137bdd8483310287b671d6b0ef4f98d"
+  },
+  "ground_truth_snapshots": {
+    "key_metrics.json": {
+      "schema_version": "3.0",
+      "generated_at_utc": "2026-12-31T07:11:47.586319+00:00",
+      "project": "microbiome-compositional-forensics",
+      "manifest_total_files": 11,
+      "manifest_total_bytes": 12418494,
+      "peak_rss_gib": 0.123,
+      "python_version": "3.12.16",
+      "r_version": "R version 4.4.3 (2025-02-28)",
+      "stage1_severity_counts": {
+        "BLOCKER": 0,
+        "MAJOR": 3,
+        "MINOR": 2
+      },
+      "cohort_a_baxter": {
+        "n_samples": 490,
+        "n_unique_patients": 490,
+        "n_complete_covariates": 488,
+        "n_raw_otus": 9467,
+        "n_genera_total": 308,
+        "n_genera_prev10": 115,
+        "n_nonzero_sub_taxa": 87,
+        "total_reads": 20942433,
+        "lib_size_min": 10530,
+        "lib_size_median": 32510.0,
+        "lib_size_max": 430213,
+        "site_dx_cramers_v": 0.3944,
+        "site_dx_p": 2.3307110147254115e-30,
+        "age_dx_p": 2.1813844007298205e-15,
+        "gender_dx_v": 0.221,
+        "gender_dx_p": 6.362787564321904e-06,
+        "bmi_dx_p": 0.0005890408213223674,
+        "design_rank": "9/9",
+        "max_vif": 1.9796,
+        "n_low_complexity": 13
+      },
+      "cohort_b_davis_oral": {
+        "n_samples_raw": 767,
+        "n_taxa_raw": 2420,
+        "n_plate_r00_clean": 569,
+        "n_true_samples": 539,
+        "n_controls": 30,
+        "n_plates": 6,
+        "n_salter_only_asvs": 424,
+        "n_homd_only_asvs": 82,
+        "oral_benchmark": [
+          {
+            "mode": "frequency_pooled_0.1",
+            "method": "frequency",
+            "threshold": 0.1,
+            "batch": "pooled",
+            "n_flagged_total": 30,
+            "TP_salter": 20,
+            "FN_salter": 404,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.0472,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "pct_salter_reads_removed": 13.18,
+            "pct_homd_reads_removed": 0.0
+          },
+          {
+            "mode": "prevalence_pooled_0.1",
+            "method": "prevalence",
+            "threshold": 0.1,
+            "batch": "pooled",
+            "n_flagged_total": 124,
+            "TP_salter": 77,
+            "FN_salter": 347,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.1816,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "pct_salter_reads_removed": 12.79,
+            "pct_homd_reads_removed": 0.0
+          },
+          {
+            "mode": "prevalence_pooled_0.5",
+            "method": "prevalence",
+            "threshold": 0.5,
+            "batch": "pooled",
+            "n_flagged_total": 142,
+            "TP_salter": 89,
+            "FN_salter": 335,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.2099,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "pct_salter_reads_removed": 15.76,
+            "pct_homd_reads_removed": 0.0
+          },
+          {
+            "mode": "combined_pooled_0.1",
+            "method": "combined",
+            "threshold": 0.1,
+            "batch": "pooled",
+            "n_flagged_total": 56,
+            "TP_salter": 42,
+            "FN_salter": 382,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.0991,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "pct_salter_reads_removed": 15.48,
+            "pct_homd_reads_removed": 0.0
+          },
+          {
+            "mode": "combined_batch_plate_0.1",
+            "method": "combined",
+            "threshold": 0.1,
+            "batch": "PlateName",
+            "n_flagged_total": 47,
+            "TP_salter": 33,
+            "FN_salter": 391,
+            "FP_homd": 1,
+            "TN_homd": 81,
+            "sensitivity": 0.0778,
+            "specificity": 0.9878,
+            "precision": 0.9706,
+            "fpr": 0.0122,
+            "pct_salter_reads_removed": 15.43,
+            "pct_homd_reads_removed": 0.01
+          }
+        ]
+      },
+      "cohort_c_karstens_mock": {
+        "n_samples": 10,
+        "n_taxa_raw": 1414,
+        "n_taxa_evaluated": 946,
+        "n_exact_mock_asvs": 9,
+        "n_true_contam_asvs": 937,
+        "dilution_curve": [
+          {
+            "sample_id": "Blank",
+            "description": "Blank",
+            "dna_conc": 10.5,
+            "is_neg": true,
+            "library_size": 189779,
+            "mock_exact9_reads": 2226,
+            "mock_exact9_pct": 1.17,
+            "kitome_pct": 98.83,
+            "observed_asvs": 665,
+            "shannon_raw": 5.3065
+          },
+          {
+            "sample_id": "D0",
+            "description": "Mock",
+            "dna_conc": 138.8,
+            "is_neg": false,
+            "library_size": 251419,
+            "mock_exact9_reads": 251293,
+            "mock_exact9_pct": 99.95,
+            "kitome_pct": 0.05,
+            "observed_asvs": 18,
+            "shannon_raw": 1.8634
+          },
+          {
+            "sample_id": "D1",
+            "description": "Mock",
+            "dna_conc": 109.2,
+            "is_neg": false,
+            "library_size": 172915,
+            "mock_exact9_reads": 172675,
+            "mock_exact9_pct": 99.86,
+            "kitome_pct": 0.14,
+            "observed_asvs": 20,
+            "shannon_raw": 1.8811
+          },
+          {
+            "sample_id": "D2",
+            "description": "Mock",
+            "dna_conc": 105.8,
+            "is_neg": false,
+            "library_size": 250861,
+            "mock_exact9_reads": 246351,
+            "mock_exact9_pct": 98.2,
+            "kitome_pct": 1.8,
+            "observed_asvs": 114,
+            "shannon_raw": 2.0194
+          },
+          {
+            "sample_id": "D3",
+            "description": "Mock",
+            "dna_conc": 60.6,
+            "is_neg": false,
+            "library_size": 247581,
+            "mock_exact9_reads": 236552,
+            "mock_exact9_pct": 95.55,
+            "kitome_pct": 4.45,
+            "observed_asvs": 172,
+            "shannon_raw": 2.1944
+          },
+          {
+            "sample_id": "D4",
+            "description": "Mock",
+            "dna_conc": 34.9,
+            "is_neg": false,
+            "library_size": 216341,
+            "mock_exact9_reads": 190476,
+            "mock_exact9_pct": 88.04,
+            "kitome_pct": 11.96,
+            "observed_asvs": 262,
+            "shannon_raw": 2.5311
+          },
+          {
+            "sample_id": "D5",
+            "description": "Mock",
+            "dna_conc": 22.6,
+            "is_neg": false,
+            "library_size": 136081,
+            "mock_exact9_reads": 98164,
+            "mock_exact9_pct": 72.14,
+            "kitome_pct": 27.86,
+            "observed_asvs": 312,
+            "shannon_raw": 3.4287
+          },
+          {
+            "sample_id": "D6",
+            "description": "Mock",
+            "dna_conc": 20.0,
+            "is_neg": false,
+            "library_size": 128053,
+            "mock_exact9_reads": 45482,
+            "mock_exact9_pct": 35.52,
+            "kitome_pct": 64.48,
+            "observed_asvs": 381,
+            "shannon_raw": 4.544
+          },
+          {
+            "sample_id": "D7",
+            "description": "Mock",
+            "dna_conc": 11.4,
+            "is_neg": false,
+            "library_size": 41071,
+            "mock_exact9_reads": 18166,
+            "mock_exact9_pct": 44.23,
+            "kitome_pct": 55.77,
+            "observed_asvs": 147,
+            "shannon_raw": 4.0817
+          },
+          {
+            "sample_id": "D8",
+            "description": "Mock",
+            "dna_conc": 13.8,
+            "is_neg": false,
+            "library_size": 40927,
+            "mock_exact9_reads": 8159,
+            "mock_exact9_pct": 19.94,
+            "kitome_pct": 80.06,
+            "observed_asvs": 193,
+            "shannon_raw": 4.7788
+          }
+        ],
+        "decontam_metrics": [
+          {
+            "strategy": "decontam_freq_0.1",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 34,
+            "TP_contam": 34,
+            "FN_contam": 903,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1.0,
+            "recall": 0.0363,
+            "f1_score": 0.07,
+            "specificity_mock": 1.0
+          },
+          {
+            "strategy": "decontam_freq_0.3",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 158,
+            "TP_contam": 158,
+            "FN_contam": 779,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1.0,
+            "recall": 0.1686,
+            "f1_score": 0.2886,
+            "specificity_mock": 1.0
+          },
+          {
+            "strategy": "decontam_freq_0.5",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 246,
+            "TP_contam": 246,
+            "FN_contam": 691,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1.0,
+            "recall": 0.2625,
+            "f1_score": 0.4159,
+            "specificity_mock": 1.0
+          },
+          {
+            "strategy": "naive_relabund_0.1pct",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 580,
+            "TP_contam": 580,
+            "FN_contam": 357,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1.0,
+            "recall": 0.619,
+            "f1_score": 0.7647,
+            "specificity_mock": 1.0
+          },
+          {
+            "strategy": "naive_relabund_1pct",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 918,
+            "TP_contam": 918,
+            "FN_contam": 19,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1.0,
+            "recall": 0.9797,
+            "f1_score": 0.9898,
+            "specificity_mock": 1.0
+          },
+          {
+            "strategy": "naive_blank_subtraction",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 197,
+            "TP_contam": 194,
+            "FN_contam": 743,
+            "FP_mock_removed": 3,
+            "TN_mock_kept": 6,
+            "precision": 0.9848,
+            "recall": 0.207,
+            "f1_score": 0.3422,
+            "specificity_mock": 0.6667
+          }
+        ]
+      },
+      "stage2_beta_diversity": {
+        "permutations": 999,
+        "aitchison_pca_var_pc1_pc2": [
+          0.0999,
+          0.0649
+        ],
+        "bray_curtis_raw_unadj_dx": {
+          "R2": 0.0071,
+          "F": 1.735,
+          "p": 0.049
+        },
+        "bray_curtis_raw_adj_dx": {
+          "R2": 0.0062,
+          "F": 1.538,
+          "p": 0.074
+        },
+        "bray_curtis_raw_adj_site": {
+          "R2": 0.01,
+          "F": 1.662,
+          "p": 0.014
+        },
+        "bray_curtis_raw_betadisper": {
+          "dx_F": 6.867,
+          "dx_p": 0.003,
+          "site_F": 1.366,
+          "site_p": 0.248,
+          "mean_normal": 0.362,
+          "mean_adenoma": 0.362,
+          "mean_cancer": 0.398
+        },
+        "aitchison_genus_unadj_dx": {
+          "R2": 0.0109,
+          "F": 2.678,
+          "p": 0.001
+        },
+        "aitchison_genus_adj_dx": {
+          "R2": 0.0087,
+          "F": 2.169,
+          "p": 0.001
+        },
+        "aitchison_genus_adj_site": {
+          "R2": 0.0106,
+          "F": 1.765,
+          "p": 0.001
+        },
+        "aitchison_genus_betadisper": {
+          "dx_F": 7.644,
+          "dx_p": 0.001,
+          "site_F": 0.52,
+          "site_p": 0.652,
+          "mean_normal": 16.949,
+          "mean_adenoma": 17.437,
+          "mean_cancer": 18.262
+        },
+        "jaccard_genus_adj_dx": {
+          "R2": 0.0087,
+          "F": 2.161,
+          "p": 0.001
+        },
+        "jaccard_genus_betadisper": {
+          "dx_F": 0.855,
+          "dx_p": 0.412,
+          "site_F": 1.173,
+          "site_p": 0.327,
+          "mean_normal": 0.312,
+          "mean_adenoma": 0.311,
+          "mean_cancer": 0.318
+        },
+        "aitchison_otu_adj_dx": {
+          "R2": 0.0065,
+          "F": 1.609,
+          "p": 0.001
+        },
+        "aitchison_otu_betadisper": {
+          "dx_F": 2.205,
+          "dx_p": 0.108,
+          "site_F": 1.716,
+          "site_p": 0.173,
+          "mean_normal": 34.198,
+          "mean_adenoma": 35.257,
+          "mean_cancer": 35.237
+        }
+      },
+      "stage3_da_and_nulls": {
+        "da_method_summary": [
+          {
+            "contrast": "adenoma_vs_normal",
+            "method": "ALDEx2_GLM_Adjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 1,
+            "n_fdr_lt_05": 0,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "adenoma_vs_normal",
+            "method": "ANCOMBC2_Adjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 13,
+            "n_fdr_lt_05": 7,
+            "n_fdr_lt_05_passed_ss": 0.0
+          },
+          {
+            "contrast": "adenoma_vs_normal",
+            "method": "CLR_OLS_Adjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 5,
+            "n_fdr_lt_05": 0,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "adenoma_vs_normal",
+            "method": "CLR_OLS_Unadjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 10,
+            "n_fdr_lt_05": 0,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "adenoma_vs_normal",
+            "method": "Rarefied_Wilcoxon",
+            "n_tested": 115,
+            "n_p_lt_05": 8,
+            "n_fdr_lt_05": 0,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "adenoma_vs_normal",
+            "method": "TSS_Wilcoxon_Naive",
+            "n_tested": 115,
+            "n_p_lt_05": 11,
+            "n_fdr_lt_05": 0,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "cancer_vs_normal",
+            "method": "ALDEx2_GLM_Adjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 12,
+            "n_fdr_lt_05": 5,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "cancer_vs_normal",
+            "method": "ANCOMBC2_Adjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 17,
+            "n_fdr_lt_05": 8,
+            "n_fdr_lt_05_passed_ss": 5.0
+          },
+          {
+            "contrast": "cancer_vs_normal",
+            "method": "CLR_OLS_Adjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 22,
+            "n_fdr_lt_05": 9,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "cancer_vs_normal",
+            "method": "CLR_OLS_Unadjusted",
+            "n_tested": 115,
+            "n_p_lt_05": 27,
+            "n_fdr_lt_05": 11,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "cancer_vs_normal",
+            "method": "Rarefied_Wilcoxon",
+            "n_tested": 115,
+            "n_p_lt_05": 21,
+            "n_fdr_lt_05": 8,
+            "n_fdr_lt_05_passed_ss": null
+          },
+          {
+            "contrast": "cancer_vs_normal",
+            "method": "TSS_Wilcoxon_Naive",
+            "n_tested": 115,
+            "n_p_lt_05": 23,
+            "n_fdr_lt_05": 9,
+            "n_fdr_lt_05_passed_ss": null
+          }
+        ],
+        "null_summary": [
+          {
+            "method": "ALDEx2_GLM_Adjusted",
+            "note": "B=20, mc.samples=64",
+            "B": 20,
+            "median_fdr05": 0,
+            "mean_fdr05": 0.0,
+            "max_fdr05": 0,
+            "median_fdr05_passed_ss": null,
+            "mean_fpr_p05": 0.0191
+          },
+          {
+            "method": "ANCOMBC2_Adjusted",
+            "note": "B=20, struc_zero=FALSE, pseudo_sens=TRUE",
+            "B": 20,
+            "median_fdr05": 5,
+            "mean_fdr05": 4.6,
+            "max_fdr05": 10,
+            "median_fdr05_passed_ss": 0.0,
+            "mean_fpr_p05": 0.1322
+          },
+          {
+            "method": "CLR_OLS_Adjusted",
+            "note": "B=50",
+            "B": 50,
+            "median_fdr05": 0,
+            "mean_fdr05": 0.0,
+            "max_fdr05": 0,
+            "median_fdr05_passed_ss": null,
+            "mean_fpr_p05": 0.0438
+          },
+          {
+            "method": "CLR_OLS_Unadjusted",
+            "note": "B=50",
+            "B": 50,
+            "median_fdr05": 0,
+            "mean_fdr05": 0.04,
+            "max_fdr05": 1,
+            "median_fdr05_passed_ss": null,
+            "mean_fpr_p05": 0.0607
+          },
+          {
+            "method": "Rarefied_Wilcoxon",
+            "note": "B=50",
+            "B": 50,
+            "median_fdr05": 0,
+            "mean_fdr05": 0.0,
+            "max_fdr05": 0,
+            "median_fdr05_passed_ss": null,
+            "mean_fpr_p05": 0.04
+          },
+          {
+            "method": "TSS_Wilcoxon_Naive",
+            "note": "B=50",
+            "B": 50,
+            "median_fdr05": 0,
+            "mean_fdr05": 0.02,
+            "max_fdr05": 1,
+            "median_fdr05_passed_ss": null,
+            "mean_fpr_p05": 0.0558
+          }
+        ],
+        "ancombc2_passed_ss_null_mean": 0.45,
+        "ancombc2_passed_ss_null_max": 2,
+        "ancombc2_passed_ss_null_fwer": 0.35,
+        "rarefied_wilcoxon_active87_fpr": 0.0529,
+        "ancombc2_cancer_hits": [
+          {
+            "taxon": "Peptostreptococcus",
+            "effect": 2.776951209097744,
+            "p_value": 3.595826883329154e-12,
+            "q_value": 4.135200915828527e-10,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": true
+          },
+          {
+            "taxon": "Porphyromonas",
+            "effect": 2.5321929634804405,
+            "p_value": 3.763045818364969e-11,
+            "q_value": 2.163751345559857e-09,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": true
+          },
+          {
+            "taxon": "Parvimonas",
+            "effect": 1.9180125129139267,
+            "p_value": 5.0508249378012806e-08,
+            "q_value": 1.9361495594904912e-06,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": true
+          },
+          {
+            "taxon": "Fusobacterium",
+            "effect": 1.5299882624535046,
+            "p_value": 1.0223259017898962e-05,
+            "q_value": 0.00029391869676459513,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": true
+          },
+          {
+            "taxon": "Succiniclasticum",
+            "effect": 1.4866360054103078,
+            "p_value": 7.455713280827834e-05,
+            "q_value": 0.001714814054590402,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": false
+          },
+          {
+            "taxon": "Pasteurellaceae_unclassified",
+            "effect": -1.1445933905206631,
+            "p_value": 0.00047939383663296055,
+            "q_value": 0.00918838186879841,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": true
+          },
+          {
+            "taxon": "Alloprevotella",
+            "effect": 1.1323561403358264,
+            "p_value": 0.0015372048027646073,
+            "q_value": 0.025254078902561403,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": false
+          },
+          {
+            "taxon": "Sutterella",
+            "effect": -1.0439234370761548,
+            "p_value": 0.002132960916463458,
+            "q_value": 0.030661313174162205,
+            "method": "ANCOMBC2_Adjusted",
+            "contrast": "cancer_vs_normal",
+            "passed_ss": false
+          }
+        ]
+      },
+      "stage5_perturbations": {
+        "p3_hrnormal_vs_normal_fdr05": 0,
+        "p3_hrnormal_vs_normal_p05": 7,
+        "verdict_counts": {
+          "ARTIFACT_OR_CONFOUNDED": 9,
+          "ROBUST": 4,
+          "FRAGILE": 3,
+          "CONTEXT_OR_PROXY_DEPENDENT": 2
+        },
+        "headline_hypotheses": [
+          {
+            "id": "H1",
+            "label": "Compositional DA disagreement & ANCOM-BC2 passed_ss null rescue",
+            "verdict": "ROBUST",
+            "evidence": "ANCOM-BC2 raw q<0.05 yielded median 5 false positives (mean 4.60, FPR=0.1322) under Site-stratified null vs. median 0 (mean 0.45, max 2, 7/20 runs >=1 FP) with passed_ss; adenoma hits dropped 7->0."
+          },
+          {
+            "id": "H2",
+            "label": "Beta-diversity Site confounding & Anna Karenina dispersion trap",
+            "verdict": "ROBUST",
+            "evidence": "Bray-Curtis raw dx shifted from p=0.049 (unadjusted) to p=0.074 (adjusted margin) with significant dispersion heterogeneity (betadisper p=0.003)."
+          },
+          {
+            "id": "H3",
+            "label": "decontam high-specificity kitome triage & naive blank-subtraction cross-talk trap",
+            "verdict": "ROBUST",
+            "evidence": "Cohort B pooled modes removed 12.79%-15.76% of Salter reads with 0/82 HOMD FP; Cohort C decontam removed 0/9 mock ASVs vs. 3/9 destroyed by naive blank subtraction (caveat: low recall 0.036-0.263 at n=9)."
+          },
+          {
+            "id": "H4",
+            "label": "CRC biomarker perturbation stability (18 union genera, P1-P5)",
+            "verdict": "CONTEXT_OR_PROXY_DEPENDENT",
+            "evidence": "Counts: {'ARTIFACT_OR_CONFOUNDED': 9, 'ROBUST': 4, 'FRAGILE': 3, 'CONTEXT_OR_PROXY_DEPENDENT': 2}. Core oral-origin pathobionts (e.g., Peptostreptococcus, Porphyromonas, Parvimonas, Fusobacterium) dominate robust calls; HRN vs Normal FDR<0.05 = 0."
+          }
+        ],
+        "robust_genera": [
+          "Peptostreptococcus",
+          "Porphyromonas",
+          "Parvimonas",
+          "Fusobacterium"
+        ]
+      },
+      "blind_spots": [
+        "No negative extraction blanks are provided in Baxter GLNE007 (Cohort A), so kitome contamination cannot be tested directly inside the CRC cohort.",
+        "Processed 16S OTU/ASV tables do not include raw FASTQ reads for re-verifying chimera filtering, primer trimming, or host-read depletion.",
+        "Baxter GLNE007 lacks sequencing batch/run/flowcell IDs beyond recruitment Site, so within-site technical plate effects remain unobservable.",
+        "Diet, bowel transit time, stool consistency (Bristol score), and detailed antibiotic timing are absent from Baxter GLNE007 public metadata.",
+        "Karstens mock dilution (Cohort C) contains n = 1 extraction blank, preventing prevalence-mode decontam testing on that cohort."
+      ],
+      "untested_space": [
+        "Mechanistic causality between oral-origin pathobionts and colorectal carcinogenesis cannot be established from cross-sectional stool 16S data.",
+        "External independent CRC cohort validation (e.g., Zeller/Wirbel shotgun metagenomics) is not executed in this repository.",
+        "Strain-level resolution and functional metabolic pathways (e.g., fadA, bft toxins, butyrate synthesis) are unobservable from V4 16S OTU tables.",
+        "Optimal recall of decontam frequency mode in high-diversity clinical low-biomass samples requires larger sample sizes than the n = 9 Karstens titration."
+      ]
+    },
+    "stage2_beta_summary.json": {
+      "schema_version": "3.0",
+      "stage": "02_beta_diversity_and_dispersion",
+      "seed": 42,
+      "n_samples_complete": 488,
+      "n_samples_total": 490,
+      "n_genera_total": 308,
+      "n_genera_prev10": 115,
+      "n_otus_prev10": 573,
+      "permutations": 999,
+      "aitchison_pca_var_pc1_pc2": [
+        0.0999,
+        0.0649
+      ],
+      "bray_pcoa_var_ax1_ax2": [
+        0.1821,
+        0.0957
+      ],
+      "permanova_summary": [
+        {
+          "distance": "Aitchison_Genus",
+          "model": "unadjusted_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 1686.9777,
+          "R2": 0.0109,
+          "F_stat": 2.6778,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_Genus",
+          "model": "adjusted_margin",
+          "term": "dx",
+          "df": 2,
+          "sum_of_sqs": 1347.7878,
+          "R2": 0.0087,
+          "F_stat": 2.1693,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_Genus",
+          "model": "adjusted_margin",
+          "term": "Site",
+          "df": 3,
+          "sum_of_sqs": 1644.9947,
+          "R2": 0.0106,
+          "F_stat": 1.7651,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_Genus",
+          "model": "adjusted_margin",
+          "term": "Age",
+          "df": 1,
+          "sum_of_sqs": 802.6237,
+          "R2": 0.0052,
+          "F_stat": 2.5837,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_Genus",
+          "model": "adjusted_margin",
+          "term": "Gender",
+          "df": 1,
+          "sum_of_sqs": 697.6476,
+          "R2": 0.0045,
+          "F_stat": 2.2458,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_Genus",
+          "model": "adjusted_margin",
+          "term": "BMI",
+          "df": 1,
+          "sum_of_sqs": 736.9645,
+          "R2": 0.0048,
+          "F_stat": 2.3724,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_Genus",
+          "model": "strata_site_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 1686.9777,
+          "R2": 0.0109,
+          "F_stat": 2.6778,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "model": "unadjusted_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 0.5091,
+          "R2": 0.0071,
+          "F_stat": 1.7345,
+          "p_value": 0.049,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "dx",
+          "df": 2,
+          "sum_of_sqs": 0.442,
+          "R2": 0.0062,
+          "F_stat": 1.5378,
+          "p_value": 0.074,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "Site",
+          "df": 3,
+          "sum_of_sqs": 0.7167,
+          "R2": 0.01,
+          "F_stat": 1.6622,
+          "p_value": 0.014,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "Age",
+          "df": 1,
+          "sum_of_sqs": 0.6295,
+          "R2": 0.0088,
+          "F_stat": 4.3797,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "Gender",
+          "df": 1,
+          "sum_of_sqs": 0.2644,
+          "R2": 0.0037,
+          "F_stat": 1.8397,
+          "p_value": 0.062,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "BMI",
+          "df": 1,
+          "sum_of_sqs": 0.6119,
+          "R2": 0.0085,
+          "F_stat": 4.2572,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "model": "strata_site_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 0.5091,
+          "R2": 0.0071,
+          "F_stat": 1.7345,
+          "p_value": 0.079,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "model": "unadjusted_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 0.4773,
+          "R2": 0.0067,
+          "F_stat": 1.6311,
+          "p_value": 0.067,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "model": "adjusted_margin",
+          "term": "dx",
+          "df": 2,
+          "sum_of_sqs": 0.4176,
+          "R2": 0.0058,
+          "F_stat": 1.4554,
+          "p_value": 0.1,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "model": "adjusted_margin",
+          "term": "Site",
+          "df": 3,
+          "sum_of_sqs": 0.6732,
+          "R2": 0.0094,
+          "F_stat": 1.5644,
+          "p_value": 0.029,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "model": "adjusted_margin",
+          "term": "Age",
+          "df": 1,
+          "sum_of_sqs": 0.6356,
+          "R2": 0.0089,
+          "F_stat": 4.4308,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "model": "adjusted_margin",
+          "term": "Gender",
+          "df": 1,
+          "sum_of_sqs": 0.2629,
+          "R2": 0.0037,
+          "F_stat": 1.8327,
+          "p_value": 0.062,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "model": "adjusted_margin",
+          "term": "BMI",
+          "df": 1,
+          "sum_of_sqs": 0.583,
+          "R2": 0.0082,
+          "F_stat": 4.0644,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "model": "strata_site_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 0.4773,
+          "R2": 0.0067,
+          "F_stat": 1.6311,
+          "p_value": 0.112,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "model": "unadjusted_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 0.4964,
+          "R2": 0.01,
+          "F_stat": 2.4594,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "dx",
+          "df": 2,
+          "sum_of_sqs": 0.4323,
+          "R2": 0.0087,
+          "F_stat": 2.1609,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "Site",
+          "df": 3,
+          "sum_of_sqs": 0.4457,
+          "R2": 0.009,
+          "F_stat": 1.4854,
+          "p_value": 0.004,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "Age",
+          "df": 1,
+          "sum_of_sqs": 0.1681,
+          "R2": 0.0034,
+          "F_stat": 1.6805,
+          "p_value": 0.012,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "Gender",
+          "df": 1,
+          "sum_of_sqs": 0.1558,
+          "R2": 0.0032,
+          "F_stat": 1.558,
+          "p_value": 0.021,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "model": "adjusted_margin",
+          "term": "BMI",
+          "df": 1,
+          "sum_of_sqs": 0.2139,
+          "R2": 0.0043,
+          "F_stat": 2.1382,
+          "p_value": 0.002,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "model": "strata_site_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 0.4964,
+          "R2": 0.01,
+          "F_stat": 2.4594,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "model": "unadjusted_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 5007.6361,
+          "R2": 0.0082,
+          "F_stat": 2.0006,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "model": "adjusted_margin",
+          "term": "dx",
+          "df": 2,
+          "sum_of_sqs": 3977.5139,
+          "R2": 0.0065,
+          "F_stat": 1.6086,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "model": "adjusted_margin",
+          "term": "Site",
+          "df": 3,
+          "sum_of_sqs": 6011.3289,
+          "R2": 0.0098,
+          "F_stat": 1.6207,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "model": "adjusted_margin",
+          "term": "Age",
+          "df": 1,
+          "sum_of_sqs": 2750.6656,
+          "R2": 0.0045,
+          "F_stat": 2.2248,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "model": "adjusted_margin",
+          "term": "Gender",
+          "df": 1,
+          "sum_of_sqs": 2445.6536,
+          "R2": 0.004,
+          "F_stat": 1.9781,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "model": "adjusted_margin",
+          "term": "BMI",
+          "df": 1,
+          "sum_of_sqs": 3171.383,
+          "R2": 0.0052,
+          "F_stat": 2.5651,
+          "p_value": 0.001,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "model": "strata_site_dx",
+          "term": "Model",
+          "df": 2,
+          "sum_of_sqs": 5007.6361,
+          "R2": 0.0082,
+          "F_stat": 2.0006,
+          "p_value": 0.003,
+          "permutations": 999
+        }
+      ],
+      "betadisper_summary": [
+        {
+          "distance": "Aitchison_Genus",
+          "dx_F": 7.6443,
+          "dx_p": 0.001,
+          "mean_dist_normal": 16.9491,
+          "mean_dist_adenoma": 17.4373,
+          "mean_dist_cancer": 18.2617,
+          "median_dist_normal": 16.6757,
+          "median_dist_adenoma": 17.0442,
+          "median_dist_cancer": 17.7534,
+          "site_F": 0.5199,
+          "site_p": 0.652,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Raw",
+          "dx_F": 6.8668,
+          "dx_p": 0.003,
+          "mean_dist_normal": 0.3616,
+          "mean_dist_adenoma": 0.3616,
+          "mean_dist_cancer": 0.3982,
+          "median_dist_normal": 0.3522,
+          "median_dist_adenoma": 0.345,
+          "median_dist_cancer": 0.3947,
+          "site_F": 1.3661,
+          "site_p": 0.248,
+          "permutations": 999
+        },
+        {
+          "distance": "BrayCurtis_Genus_Subsampled",
+          "dx_F": 6.3039,
+          "dx_p": 0.004,
+          "mean_dist_normal": 0.3613,
+          "mean_dist_adenoma": 0.3611,
+          "mean_dist_cancer": 0.3965,
+          "median_dist_normal": 0.3519,
+          "median_dist_adenoma": 0.3441,
+          "median_dist_cancer": 0.3901,
+          "site_F": 1.3045,
+          "site_p": 0.271,
+          "permutations": 999
+        },
+        {
+          "distance": "Jaccard_Genus_Raw",
+          "dx_F": 0.8552,
+          "dx_p": 0.412,
+          "mean_dist_normal": 0.3116,
+          "mean_dist_adenoma": 0.3112,
+          "mean_dist_cancer": 0.3181,
+          "median_dist_normal": 0.3076,
+          "median_dist_adenoma": 0.3051,
+          "median_dist_cancer": 0.3121,
+          "site_F": 1.1733,
+          "site_p": 0.327,
+          "permutations": 999
+        },
+        {
+          "distance": "Aitchison_OTU_Sensitivity",
+          "dx_F": 2.205,
+          "dx_p": 0.108,
+          "mean_dist_normal": 34.1984,
+          "mean_dist_adenoma": 35.2569,
+          "mean_dist_cancer": 35.2367,
+          "median_dist_normal": 34.3082,
+          "median_dist_adenoma": 34.7077,
+          "median_dist_cancer": 35.1675,
+          "site_F": 1.716,
+          "site_p": 0.173,
+          "permutations": 999
+        }
+      ]
+    },
+    "stage3_da_summary.json": {
+      "schema_version": "3.0",
+      "stage": "03_compositional_da_and_nulls",
+      "seed": 42,
+      "n_samples_complete": 488,
+      "n_genera_tested": 115,
+      "n_nonzero_sub_taxa": 87,
+      "B_fast_null": 50,
+      "B_heavy_null": 20,
+      "method_summary": [
+        {
+          "contrast": "adenoma_vs_normal",
+          "method": "ALDEx2_GLM_Adjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 1,
+          "n_fdr_lt_05": 0
+        },
+        {
+          "contrast": "adenoma_vs_normal",
+          "method": "ANCOMBC2_Adjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 13,
+          "n_fdr_lt_05": 7,
+          "n_fdr_lt_05_passed_ss": 0
+        },
+        {
+          "contrast": "adenoma_vs_normal",
+          "method": "CLR_OLS_Adjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 5,
+          "n_fdr_lt_05": 0
+        },
+        {
+          "contrast": "adenoma_vs_normal",
+          "method": "CLR_OLS_Unadjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 10,
+          "n_fdr_lt_05": 0
+        },
+        {
+          "contrast": "adenoma_vs_normal",
+          "method": "Rarefied_Wilcoxon",
+          "n_tested": 115,
+          "n_p_lt_05": 8,
+          "n_fdr_lt_05": 0
+        },
+        {
+          "contrast": "adenoma_vs_normal",
+          "method": "TSS_Wilcoxon_Naive",
+          "n_tested": 115,
+          "n_p_lt_05": 11,
+          "n_fdr_lt_05": 0
+        },
+        {
+          "contrast": "cancer_vs_normal",
+          "method": "ALDEx2_GLM_Adjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 12,
+          "n_fdr_lt_05": 5
+        },
+        {
+          "contrast": "cancer_vs_normal",
+          "method": "ANCOMBC2_Adjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 17,
+          "n_fdr_lt_05": 8,
+          "n_fdr_lt_05_passed_ss": 5
+        },
+        {
+          "contrast": "cancer_vs_normal",
+          "method": "CLR_OLS_Adjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 22,
+          "n_fdr_lt_05": 9
+        },
+        {
+          "contrast": "cancer_vs_normal",
+          "method": "CLR_OLS_Unadjusted",
+          "n_tested": 115,
+          "n_p_lt_05": 27,
+          "n_fdr_lt_05": 11
+        },
+        {
+          "contrast": "cancer_vs_normal",
+          "method": "Rarefied_Wilcoxon",
+          "n_tested": 115,
+          "n_p_lt_05": 21,
+          "n_fdr_lt_05": 8
+        },
+        {
+          "contrast": "cancer_vs_normal",
+          "method": "TSS_Wilcoxon_Naive",
+          "n_tested": 115,
+          "n_p_lt_05": 23,
+          "n_fdr_lt_05": 9
+        }
+      ],
+      "null_summary": [
+        {
+          "method": "ALDEx2_GLM_Adjusted",
+          "note": "B=20, mc.samples=64",
+          "B": 20,
+          "median_fdr05": 0,
+          "mean_fdr05": 0,
+          "max_fdr05": 0,
+          "mean_fpr_p05": 0.0191
+        },
+        {
+          "method": "ANCOMBC2_Adjusted",
+          "note": "B=20, struc_zero=FALSE, pseudo_sens=TRUE",
+          "B": 20,
+          "median_fdr05": 5,
+          "mean_fdr05": 4.6,
+          "max_fdr05": 10,
+          "median_fdr05_passed_ss": 0,
+          "mean_fpr_p05": 0.1322
+        },
+        {
+          "method": "CLR_OLS_Adjusted",
+          "note": "B=50",
+          "B": 50,
+          "median_fdr05": 0,
+          "mean_fdr05": 0,
+          "max_fdr05": 0,
+          "mean_fpr_p05": 0.0438
+        },
+        {
+          "method": "CLR_OLS_Unadjusted",
+          "note": "B=50",
+          "B": 50,
+          "median_fdr05": 0,
+          "mean_fdr05": 0.04,
+          "max_fdr05": 1,
+          "mean_fpr_p05": 0.0607
+        },
+        {
+          "method": "Rarefied_Wilcoxon",
+          "note": "B=50",
+          "B": 50,
+          "median_fdr05": 0,
+          "mean_fdr05": 0,
+          "max_fdr05": 0,
+          "mean_fpr_p05": 0.04
+        },
+        {
+          "method": "TSS_Wilcoxon_Naive",
+          "note": "B=50",
+          "B": 50,
+          "median_fdr05": 0,
+          "mean_fdr05": 0.02,
+          "max_fdr05": 1,
+          "mean_fpr_p05": 0.0558
+        }
+      ],
+      "ancombc2_cancer_hits": [
+        {
+          "taxon": "Peptostreptococcus",
+          "effect": 2.776951209097744,
+          "p_value": 3.595826883329154e-12,
+          "q_value": 4.135200915828527e-10,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": true
+        },
+        {
+          "taxon": "Porphyromonas",
+          "effect": 2.5321929634804405,
+          "p_value": 3.763045818364969e-11,
+          "q_value": 2.163751345559857e-09,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": true
+        },
+        {
+          "taxon": "Parvimonas",
+          "effect": 1.9180125129139267,
+          "p_value": 5.0508249378012806e-08,
+          "q_value": 1.9361495594904912e-06,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": true
+        },
+        {
+          "taxon": "Fusobacterium",
+          "effect": 1.5299882624535046,
+          "p_value": 1.0223259017898962e-05,
+          "q_value": 0.00029391869676459513,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": true
+        },
+        {
+          "taxon": "Succiniclasticum",
+          "effect": 1.4866360054103078,
+          "p_value": 7.455713280827834e-05,
+          "q_value": 0.001714814054590402,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": false
+        },
+        {
+          "taxon": "Pasteurellaceae_unclassified",
+          "effect": -1.1445933905206631,
+          "p_value": 0.00047939383663296055,
+          "q_value": 0.00918838186879841,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": true
+        },
+        {
+          "taxon": "Alloprevotella",
+          "effect": 1.1323561403358264,
+          "p_value": 0.0015372048027646073,
+          "q_value": 0.025254078902561403,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": false
+        },
+        {
+          "taxon": "Sutterella",
+          "effect": -1.0439234370761548,
+          "p_value": 0.002132960916463458,
+          "q_value": 0.030661313174162205,
+          "method": "ANCOMBC2_Adjusted",
+          "contrast": "cancer_vs_normal",
+          "passed_ss": false
+        }
+      ]
+    },
+    "stage4_decontam_summary.json": {
+      "schema_version": "3.0",
+      "stage": "04_decontam_kitome_audit",
+      "seed": 42,
+      "cohort_b_oral": {
+        "n_samples_clean": 569,
+        "n_true_samples": 539,
+        "n_controls": 30,
+        "n_taxa_clean": 1951,
+        "n_salter_only_asvs": 424,
+        "n_homd_only_asvs": 82,
+        "n_both_asvs": 665,
+        "n_neither_asvs": 780,
+        "total_salter_only_reads_true_samples": 452458,
+        "total_homd_only_reads_true_samples": 304705,
+        "benchmark": [
+          {
+            "mode": "frequency_pooled_0.1",
+            "method": "frequency",
+            "threshold": 0.1,
+            "batch": "pooled",
+            "n_flagged_total": 30,
+            "TP_salter": 20,
+            "FN_salter": 404,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.0472,
+            "specificity": 1,
+            "precision": 1,
+            "fpr": 0,
+            "pct_salter_reads_removed": 13.18,
+            "pct_homd_reads_removed": 0
+          },
+          {
+            "mode": "prevalence_pooled_0.1",
+            "method": "prevalence",
+            "threshold": 0.1,
+            "batch": "pooled",
+            "n_flagged_total": 124,
+            "TP_salter": 77,
+            "FN_salter": 347,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.1816,
+            "specificity": 1,
+            "precision": 1,
+            "fpr": 0,
+            "pct_salter_reads_removed": 12.79,
+            "pct_homd_reads_removed": 0
+          },
+          {
+            "mode": "prevalence_pooled_0.5",
+            "method": "prevalence",
+            "threshold": 0.5,
+            "batch": "pooled",
+            "n_flagged_total": 142,
+            "TP_salter": 89,
+            "FN_salter": 335,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.2099,
+            "specificity": 1,
+            "precision": 1,
+            "fpr": 0,
+            "pct_salter_reads_removed": 15.76,
+            "pct_homd_reads_removed": 0
+          },
+          {
+            "mode": "combined_pooled_0.1",
+            "method": "combined",
+            "threshold": 0.1,
+            "batch": "pooled",
+            "n_flagged_total": 56,
+            "TP_salter": 42,
+            "FN_salter": 382,
+            "FP_homd": 0,
+            "TN_homd": 82,
+            "sensitivity": 0.0991,
+            "specificity": 1,
+            "precision": 1,
+            "fpr": 0,
+            "pct_salter_reads_removed": 15.48,
+            "pct_homd_reads_removed": 0
+          },
+          {
+            "mode": "combined_batch_plate_0.1",
+            "method": "combined",
+            "threshold": 0.1,
+            "batch": "PlateName",
+            "n_flagged_total": 47,
+            "TP_salter": 33,
+            "FN_salter": 391,
+            "FP_homd": 1,
+            "TN_homd": 81,
+            "sensitivity": 0.0778,
+            "specificity": 0.9878,
+            "precision": 0.9706,
+            "fpr": 0.0122,
+            "pct_salter_reads_removed": 15.43,
+            "pct_homd_reads_removed": 0.01
+          }
+        ]
+      },
+      "cohort_c_mock": {
+        "n_dilution_samples": 9,
+        "n_taxa_in_dilutions": 946,
+        "n_exact_mock_asvs": 9,
+        "n_true_contaminant_asvs": 937,
+        "n_mock_asvs_present_in_blank": 3,
+        "dilution_curve": [
+          {
+            "sample_id": "Blank",
+            "description": "Blank",
+            "dna_conc": 10.5,
+            "is_neg": true,
+            "library_size": 189779,
+            "mock_exact9_reads": 2226,
+            "mock_exact9_pct": 1.17,
+            "kitome_pct": 98.83,
+            "observed_asvs": 665,
+            "shannon_raw": 5.3065
+          },
+          {
+            "sample_id": "D0",
+            "description": "Mock",
+            "dna_conc": 138.8,
+            "is_neg": false,
+            "library_size": 251419,
+            "mock_exact9_reads": 251293,
+            "mock_exact9_pct": 99.95,
+            "kitome_pct": 0.05,
+            "observed_asvs": 18,
+            "shannon_raw": 1.8634
+          },
+          {
+            "sample_id": "D1",
+            "description": "Mock",
+            "dna_conc": 109.2,
+            "is_neg": false,
+            "library_size": 172915,
+            "mock_exact9_reads": 172675,
+            "mock_exact9_pct": 99.86,
+            "kitome_pct": 0.14,
+            "observed_asvs": 20,
+            "shannon_raw": 1.8811
+          },
+          {
+            "sample_id": "D2",
+            "description": "Mock",
+            "dna_conc": 105.8,
+            "is_neg": false,
+            "library_size": 250861,
+            "mock_exact9_reads": 246351,
+            "mock_exact9_pct": 98.2,
+            "kitome_pct": 1.8,
+            "observed_asvs": 114,
+            "shannon_raw": 2.0194
+          },
+          {
+            "sample_id": "D3",
+            "description": "Mock",
+            "dna_conc": 60.6,
+            "is_neg": false,
+            "library_size": 247581,
+            "mock_exact9_reads": 236552,
+            "mock_exact9_pct": 95.55,
+            "kitome_pct": 4.45,
+            "observed_asvs": 172,
+            "shannon_raw": 2.1944
+          },
+          {
+            "sample_id": "D4",
+            "description": "Mock",
+            "dna_conc": 34.9,
+            "is_neg": false,
+            "library_size": 216341,
+            "mock_exact9_reads": 190476,
+            "mock_exact9_pct": 88.04,
+            "kitome_pct": 11.96,
+            "observed_asvs": 262,
+            "shannon_raw": 2.5311
+          },
+          {
+            "sample_id": "D5",
+            "description": "Mock",
+            "dna_conc": 22.6,
+            "is_neg": false,
+            "library_size": 136081,
+            "mock_exact9_reads": 98164,
+            "mock_exact9_pct": 72.14,
+            "kitome_pct": 27.86,
+            "observed_asvs": 312,
+            "shannon_raw": 3.4287
+          },
+          {
+            "sample_id": "D6",
+            "description": "Mock",
+            "dna_conc": 20,
+            "is_neg": false,
+            "library_size": 128053,
+            "mock_exact9_reads": 45482,
+            "mock_exact9_pct": 35.52,
+            "kitome_pct": 64.48,
+            "observed_asvs": 381,
+            "shannon_raw": 4.544
+          },
+          {
+            "sample_id": "D7",
+            "description": "Mock",
+            "dna_conc": 11.4,
+            "is_neg": false,
+            "library_size": 41071,
+            "mock_exact9_reads": 18166,
+            "mock_exact9_pct": 44.23,
+            "kitome_pct": 55.77,
+            "observed_asvs": 147,
+            "shannon_raw": 4.0817
+          },
+          {
+            "sample_id": "D8",
+            "description": "Mock",
+            "dna_conc": 13.8,
+            "is_neg": false,
+            "library_size": 40927,
+            "mock_exact9_reads": 8159,
+            "mock_exact9_pct": 19.94,
+            "kitome_pct": 80.06,
+            "observed_asvs": 193,
+            "shannon_raw": 4.7788
+          }
+        ],
+        "metrics": [
+          {
+            "strategy": "decontam_freq_0.1",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 34,
+            "TP_contam": 34,
+            "FN_contam": 903,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1,
+            "recall": 0.0363,
+            "f1_score": 0.07,
+            "specificity_mock": 1
+          },
+          {
+            "strategy": "decontam_freq_0.3",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 158,
+            "TP_contam": 158,
+            "FN_contam": 779,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1,
+            "recall": 0.1686,
+            "f1_score": 0.2886,
+            "specificity_mock": 1
+          },
+          {
+            "strategy": "decontam_freq_0.5",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 246,
+            "TP_contam": 246,
+            "FN_contam": 691,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1,
+            "recall": 0.2625,
+            "f1_score": 0.4159,
+            "specificity_mock": 1
+          },
+          {
+            "strategy": "naive_relabund_0.1pct",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 580,
+            "TP_contam": 580,
+            "FN_contam": 357,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1,
+            "recall": 0.619,
+            "f1_score": 0.7647,
+            "specificity_mock": 1
+          },
+          {
+            "strategy": "naive_relabund_1pct",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 918,
+            "TP_contam": 918,
+            "FN_contam": 19,
+            "FP_mock_removed": 0,
+            "TN_mock_kept": 9,
+            "precision": 1,
+            "recall": 0.9797,
+            "f1_score": 0.9898,
+            "specificity_mock": 1
+          },
+          {
+            "strategy": "naive_blank_subtraction",
+            "n_taxa_evaluated": 946,
+            "n_flagged": 197,
+            "TP_contam": 194,
+            "FN_contam": 743,
+            "FP_mock_removed": 3,
+            "TN_mock_kept": 6,
+            "precision": 0.9848,
+            "recall": 0.207,
+            "f1_score": 0.3422,
+            "specificity_mock": 0.6667
+          }
+        ]
+      }
+    },
+    "stage5_perturbation_summary.json": {
+      "schema_version": "3.0",
+      "stage": "05b_perturbation_battery",
+      "seed": 42,
+      "n_candidates": 18,
+      "n_complete_cases": 488,
+      "n_genera_prev05": 136,
+      "n_genera_prev10": 115,
+      "n_genera_prev20": 92,
+      "n_otus_prev10": 573,
+      "p3_hrnormal_vs_normal": {
+        "n_samples": 172,
+        "n_normal": 122,
+        "n_hr_normal": 50,
+        "n_genera_p05": 7,
+        "n_genera_fdr05": 0
+      },
+      "p4_cancer_fit_spearman": [
+        {
+          "taxon": "Alloprevotella",
+          "n_cancer": 119,
+          "spearman_rho": -0.148523689279448,
+          "p_value": 0.106950024680557,
+          "q_value": 0.320850074041671
+        },
+        {
+          "taxon": "Anaerococcus",
+          "n_cancer": 119,
+          "spearman_rho": 0.0557507127256914,
+          "p_value": 0.547029223826494,
+          "q_value": 0.957472228475572
+        },
+        {
+          "taxon": "Anaerostipes",
+          "n_cancer": 119,
+          "spearman_rho": 0.0058782462775507,
+          "p_value": 0.949409933553629,
+          "q_value": 0.964605645905635
+        },
+        {
+          "taxon": "Betaproteobacteria_unclassified",
+          "n_cancer": 119,
+          "spearman_rho": -0.253997240366215,
+          "p_value": 0.00531324805144849,
+          "q_value": 0.0956384649260728
+        },
+        {
+          "taxon": "Fusobacterium",
+          "n_cancer": 119,
+          "spearman_rho": 0.112092812652639,
+          "p_value": 0.224858288961894,
+          "q_value": 0.454539307236671
+        },
+        {
+          "taxon": "Gemella",
+          "n_cancer": 119,
+          "spearman_rho": 0.0505457928399329,
+          "p_value": 0.585121917401739,
+          "q_value": 0.957472228475572
+        },
+        {
+          "taxon": "Lachnospiraceae_unclassified",
+          "n_cancer": 119,
+          "spearman_rho": 0.0164092135481203,
+          "p_value": 0.859409524438815,
+          "q_value": 0.964605645905635
+        },
+        {
+          "taxon": "Methylobacterium",
+          "n_cancer": 119,
+          "spearman_rho": -0.0122873160068317,
+          "p_value": 0.894486820485978,
+          "q_value": 0.964605645905635
+        },
+        {
+          "taxon": "Mogibacterium",
+          "n_cancer": 119,
+          "spearman_rho": -0.0380945984520301,
+          "p_value": 0.680833527769299,
+          "q_value": 0.964605645905635
+        },
+        {
+          "taxon": "Parvimonas",
+          "n_cancer": 119,
+          "spearman_rho": 0.207701597713626,
+          "p_value": 0.023413510503694,
+          "q_value": 0.105360797266623
+        },
+        {
+          "taxon": "Pasteurellaceae_unclassified",
+          "n_cancer": 119,
+          "spearman_rho": 0.00411120982078394,
+          "p_value": 0.964605645905635,
+          "q_value": 0.964605645905635
+        },
+        {
+          "taxon": "Peptococcus",
+          "n_cancer": 119,
+          "spearman_rho": -0.19754826323422,
+          "p_value": 0.0312778197806755,
+          "q_value": 0.112600151210432
+        },
+        {
+          "taxon": "Peptostreptococcus",
+          "n_cancer": 119,
+          "spearman_rho": 0.209849829535058,
+          "p_value": 0.0219868041329172,
+          "q_value": 0.105360797266623
+        },
+        {
+          "taxon": "Porphyromonas",
+          "n_cancer": 119,
+          "spearman_rho": 0.220102916072507,
+          "p_value": 0.0161605137901118,
+          "q_value": 0.105360797266623
+        },
+        {
+          "taxon": "Rothia",
+          "n_cancer": 119,
+          "spearman_rho": -0.123909868957267,
+          "p_value": 0.179398340766316,
+          "q_value": 0.454539307236671
+        },
+        {
+          "taxon": "Subdoligranulum",
+          "n_cancer": 119,
+          "spearman_rho": -0.0182368137544133,
+          "p_value": 0.843939726776137,
+          "q_value": 0.964605645905635
+        },
+        {
+          "taxon": "Succiniclasticum",
+          "n_cancer": 119,
+          "spearman_rho": 0.0160066427424456,
+          "p_value": 0.862824487901634,
+          "q_value": 0.964605645905635
+        },
+        {
+          "taxon": "Sutterella",
+          "n_cancer": 119,
+          "spearman_rho": 0.111515675745389,
+          "p_value": 0.227269653618336,
+          "q_value": 0.454539307236671
+        }
+      ],
+      "p5_otu_concordance": [
+        {
+          "taxon": "Alloprevotella",
+          "ref_effect": 0.342364331569545,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000889",
+          "best_otu_effect": -0.0831021771385362,
+          "best_otu_p": 0.359885240235794,
+          "best_otu_q": 0.793596789995718,
+          "same_sign": false,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Anaerococcus",
+          "ref_effect": 0.526832720768792,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000498",
+          "best_otu_effect": 0.546108829574917,
+          "best_otu_p": 3.21192974131124e-06,
+          "best_otu_q": 0.000306739290295224,
+          "same_sign": true,
+          "otu_replicated_q05": true
+        },
+        {
+          "taxon": "Anaerostipes",
+          "ref_effect": -0.37821060915003,
+          "n_otus_tested": 2,
+          "best_otu_id": "Otu000008",
+          "best_otu_effect": -0.389034413517345,
+          "best_otu_p": 0.0848803561554136,
+          "best_otu_q": 0.450337445157889,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Betaproteobacteria_unclassified",
+          "ref_effect": -0.548792535833113,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000347",
+          "best_otu_effect": -0.422650772253132,
+          "best_otu_p": 0.0137549184709607,
+          "best_otu_q": 0.202091494457961,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Fusobacterium",
+          "ref_effect": 1.28298808105021,
+          "n_otus_tested": 3,
+          "best_otu_id": "Otu000264",
+          "best_otu_effect": 1.14419712695591,
+          "best_otu_p": 1.38478451420597e-10,
+          "best_otu_q": 1.58696305328004e-08,
+          "same_sign": true,
+          "otu_replicated_q05": true
+        },
+        {
+          "taxon": "Gemella",
+          "ref_effect": 0.353245287829743,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000356",
+          "best_otu_effect": 0.433081459092393,
+          "best_otu_p": 0.0171625455589141,
+          "best_otu_q": 0.21378562185343,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Lachnospiraceae_unclassified",
+          "ref_effect": -0.367239212701804,
+          "n_otus_tested": 60,
+          "best_otu_id": "Otu000482",
+          "best_otu_effect": -0.466383384204933,
+          "best_otu_p": 0.00267209349835756,
+          "best_otu_q": 0.0900652690916989,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Methylobacterium",
+          "ref_effect": -0.332672569687516,
+          "n_otus_tested": 2,
+          "best_otu_id": "Otu000702",
+          "best_otu_effect": -0.188669939856895,
+          "best_otu_p": 0.122590751434258,
+          "best_otu_q": 0.543761917414224,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Mogibacterium",
+          "ref_effect": 0.308498753355884,
+          "n_otus_tested": 2,
+          "best_otu_id": "Otu000643",
+          "best_otu_effect": 0.167981649774703,
+          "best_otu_p": 0.204646302235441,
+          "best_otu_q": 0.670406646395489,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Parvimonas",
+          "ref_effect": 1.18329246822385,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000281",
+          "best_otu_effect": 1.26130843212552,
+          "best_otu_p": 6.23524228987146e-14,
+          "best_otu_q": 1.19093127736545e-11,
+          "same_sign": true,
+          "otu_replicated_q05": true
+        },
+        {
+          "taxon": "Pasteurellaceae_unclassified",
+          "ref_effect": -1.06360648971094,
+          "n_otus_tested": 2,
+          "best_otu_id": "Otu000058",
+          "best_otu_effect": -1.01929202233755,
+          "best_otu_p": 0.00053568872927441,
+          "best_otu_q": 0.0306949641874237,
+          "same_sign": true,
+          "otu_replicated_q05": true
+        },
+        {
+          "taxon": "Peptococcus",
+          "ref_effect": 0.380186346884233,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000224",
+          "best_otu_effect": 0.30978743332663,
+          "best_otu_p": 0.117673113558274,
+          "best_otu_q": 0.542203194194961,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Peptostreptococcus",
+          "ref_effect": 1.36261569199986,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000310",
+          "best_otu_effect": 1.4427127283173,
+          "best_otu_p": 2.63616266973859e-20,
+          "best_otu_q": 1.51052120976021e-17,
+          "same_sign": true,
+          "otu_replicated_q05": true
+        },
+        {
+          "taxon": "Porphyromonas",
+          "ref_effect": 1.77628278246429,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000105",
+          "best_otu_effect": 1.8380250671378,
+          "best_otu_p": 1.8184059457805e-17,
+          "best_otu_q": 5.20973303466112e-15,
+          "same_sign": true,
+          "otu_replicated_q05": true
+        },
+        {
+          "taxon": "Rothia",
+          "ref_effect": -0.534251249117321,
+          "n_otus_tested": 2,
+          "best_otu_id": "Otu000378",
+          "best_otu_effect": -0.456271891511412,
+          "best_otu_p": 0.0106218535452291,
+          "best_otu_q": 0.169064502261564,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Subdoligranulum",
+          "ref_effect": -0.202752167861025,
+          "n_otus_tested": 0,
+          "same_sign": false,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Succiniclasticum",
+          "ref_effect": 0.161925457621699,
+          "n_otus_tested": 1,
+          "best_otu_id": "Otu000134",
+          "best_otu_effect": 0.174924859196569,
+          "best_otu_p": 0.30573777526475,
+          "best_otu_q": 0.739407785389965,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        },
+        {
+          "taxon": "Sutterella",
+          "ref_effect": -0.171065688246504,
+          "n_otus_tested": 2,
+          "best_otu_id": "Otu000263",
+          "best_otu_effect": -0.204019963726131,
+          "best_otu_p": 0.240846691896828,
+          "best_otu_q": 0.690133788035197,
+          "same_sign": true,
+          "otu_replicated_q05": false
+        }
+      ]
+    }
+  }
+}

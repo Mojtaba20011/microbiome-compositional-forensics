@@ -1,0 +1,7 @@
+method,note,B,median_fdr05,mean_fdr05,max_fdr05,median_fdr05_passed_ss,mean_fpr_p05
+ALDEx2_GLM_Adjusted,"B=20, mc.samples=64",20,0,0,0,NA,0.0191
+ANCOMBC2_Adjusted,"B=20, struc_zero=FALSE, pseudo_sens=TRUE",20,5,4.6,10,0,0.1322
+CLR_OLS_Adjusted,B=50,50,0,0,0,NA,0.0438
+CLR_OLS_Unadjusted,B=50,50,0,0.04,1,NA,0.0607
+Rarefied_Wilcoxon,B=50,50,0,0,0,NA,0.04
+TSS_Wilcoxon_Naive,B=50,50,0,0.02,1,NA,0.0558

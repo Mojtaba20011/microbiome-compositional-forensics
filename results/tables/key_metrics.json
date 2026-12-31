@@ -1,0 +1,721 @@
+{
+  "schema_version": "3.0",
+  "generated_at_utc": "2026-12-31T07:11:47.586319+00:00",
+  "project": "microbiome-compositional-forensics",
+  "manifest_total_files": 11,
+  "manifest_total_bytes": 12418494,
+  "peak_rss_gib": 0.123,
+  "python_version": "3.12.16",
+  "r_version": "R version 4.4.3 (2025-02-28)",
+  "stage1_severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 3,
+    "MINOR": 2
+  },
+  "cohort_a_baxter": {
+    "n_samples": 490,
+    "n_unique_patients": 490,
+    "n_complete_covariates": 488,
+    "n_raw_otus": 9467,
+    "n_genera_total": 308,
+    "n_genera_prev10": 115,
+    "n_nonzero_sub_taxa": 87,
+    "total_reads": 20942433,
+    "lib_size_min": 10530,
+    "lib_size_median": 32510.0,
+    "lib_size_max": 430213,
+    "site_dx_cramers_v": 0.3944,
+    "site_dx_p": 2.3307110147254115e-30,
+    "age_dx_p": 2.1813844007298205e-15,
+    "gender_dx_v": 0.221,
+    "gender_dx_p": 6.362787564321904e-06,
+    "bmi_dx_p": 0.0005890408213223674,
+    "design_rank": "9/9",
+    "max_vif": 1.9796,
+    "n_low_complexity": 13
+  },
+  "cohort_b_davis_oral": {
+    "n_samples_raw": 767,
+    "n_taxa_raw": 2420,
+    "n_plate_r00_clean": 569,
+    "n_true_samples": 539,
+    "n_controls": 30,
+    "n_plates": 6,
+    "n_salter_only_asvs": 424,
+    "n_homd_only_asvs": 82,
+    "oral_benchmark": [
+      {
+        "mode": "frequency_pooled_0.1",
+        "method": "frequency",
+        "threshold": 0.1,
+        "batch": "pooled",
+        "n_flagged_total": 30,
+        "TP_salter": 20,
+        "FN_salter": 404,
+        "FP_homd": 0,
+        "TN_homd": 82,
+        "sensitivity": 0.0472,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "pct_salter_reads_removed": 13.18,
+        "pct_homd_reads_removed": 0.0
+      },
+      {
+        "mode": "prevalence_pooled_0.1",
+        "method": "prevalence",
+        "threshold": 0.1,
+        "batch": "pooled",
+        "n_flagged_total": 124,
+        "TP_salter": 77,
+        "FN_salter": 347,
+        "FP_homd": 0,
+        "TN_homd": 82,
+        "sensitivity": 0.1816,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "pct_salter_reads_removed": 12.79,
+        "pct_homd_reads_removed": 0.0
+      },
+      {
+        "mode": "prevalence_pooled_0.5",
+        "method": "prevalence",
+        "threshold": 0.5,
+        "batch": "pooled",
+        "n_flagged_total": 142,
+        "TP_salter": 89,
+        "FN_salter": 335,
+        "FP_homd": 0,
+        "TN_homd": 82,
+        "sensitivity": 0.2099,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "pct_salter_reads_removed": 15.76,
+        "pct_homd_reads_removed": 0.0
+      },
+      {
+        "mode": "combined_pooled_0.1",
+        "method": "combined",
+        "threshold": 0.1,
+        "batch": "pooled",
+        "n_flagged_total": 56,
+        "TP_salter": 42,
+        "FN_salter": 382,
+        "FP_homd": 0,
+        "TN_homd": 82,
+        "sensitivity": 0.0991,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "pct_salter_reads_removed": 15.48,
+        "pct_homd_reads_removed": 0.0
+      },
+      {
+        "mode": "combined_batch_plate_0.1",
+        "method": "combined",
+        "threshold": 0.1,
+        "batch": "PlateName",
+        "n_flagged_total": 47,
+        "TP_salter": 33,
+        "FN_salter": 391,
+        "FP_homd": 1,
+        "TN_homd": 81,
+        "sensitivity": 0.0778,
+        "specificity": 0.9878,
+        "precision": 0.9706,
+        "fpr": 0.0122,
+        "pct_salter_reads_removed": 15.43,
+        "pct_homd_reads_removed": 0.01
+      }
+    ]
+  },
+  "cohort_c_karstens_mock": {
+    "n_samples": 10,
+    "n_taxa_raw": 1414,
+    "n_taxa_evaluated": 946,
+    "n_exact_mock_asvs": 9,
+    "n_true_contam_asvs": 937,
+    "dilution_curve": [
+      {
+        "sample_id": "Blank",
+        "description": "Blank",
+        "dna_conc": 10.5,
+        "is_neg": true,
+        "library_size": 189779,
+        "mock_exact9_reads": 2226,
+        "mock_exact9_pct": 1.17,
+        "kitome_pct": 98.83,
+        "observed_asvs": 665,
+        "shannon_raw": 5.3065
+      },
+      {
+        "sample_id": "D0",
+        "description": "Mock",
+        "dna_conc": 138.8,
+        "is_neg": false,
+        "library_size": 251419,
+        "mock_exact9_reads": 251293,
+        "mock_exact9_pct": 99.95,
+        "kitome_pct": 0.05,
+        "observed_asvs": 18,
+        "shannon_raw": 1.8634
+      },
+      {
+        "sample_id": "D1",
+        "description": "Mock",
+        "dna_conc": 109.2,
+        "is_neg": false,
+        "library_size": 172915,
+        "mock_exact9_reads": 172675,
+        "mock_exact9_pct": 99.86,
+        "kitome_pct": 0.14,
+        "observed_asvs": 20,
+        "shannon_raw": 1.8811
+      },
+      {
+        "sample_id": "D2",
+        "description": "Mock",
+        "dna_conc": 105.8,
+        "is_neg": false,
+        "library_size": 250861,
+        "mock_exact9_reads": 246351,
+        "mock_exact9_pct": 98.2,
+        "kitome_pct": 1.8,
+        "observed_asvs": 114,
+        "shannon_raw": 2.0194
+      },
+      {
+        "sample_id": "D3",
+        "description": "Mock",
+        "dna_conc": 60.6,
+        "is_neg": false,
+        "library_size": 247581,
+        "mock_exact9_reads": 236552,
+        "mock_exact9_pct": 95.55,
+        "kitome_pct": 4.45,
+        "observed_asvs": 172,
+        "shannon_raw": 2.1944
+      },
+      {
+        "sample_id": "D4",
+        "description": "Mock",
+        "dna_conc": 34.9,
+        "is_neg": false,
+        "library_size": 216341,
+        "mock_exact9_reads": 190476,
+        "mock_exact9_pct": 88.04,
+        "kitome_pct": 11.96,
+        "observed_asvs": 262,
+        "shannon_raw": 2.5311
+      },
+      {
+        "sample_id": "D5",
+        "description": "Mock",
+        "dna_conc": 22.6,
+        "is_neg": false,
+        "library_size": 136081,
+        "mock_exact9_reads": 98164,
+        "mock_exact9_pct": 72.14,
+        "kitome_pct": 27.86,
+        "observed_asvs": 312,
+        "shannon_raw": 3.4287
+      },
+      {
+        "sample_id": "D6",
+        "description": "Mock",
+        "dna_conc": 20.0,
+        "is_neg": false,
+        "library_size": 128053,
+        "mock_exact9_reads": 45482,
+        "mock_exact9_pct": 35.52,
+        "kitome_pct": 64.48,
+        "observed_asvs": 381,
+        "shannon_raw": 4.544
+      },
+      {
+        "sample_id": "D7",
+        "description": "Mock",
+        "dna_conc": 11.4,
+        "is_neg": false,
+        "library_size": 41071,
+        "mock_exact9_reads": 18166,
+        "mock_exact9_pct": 44.23,
+        "kitome_pct": 55.77,
+        "observed_asvs": 147,
+        "shannon_raw": 4.0817
+      },
+      {
+        "sample_id": "D8",
+        "description": "Mock",
+        "dna_conc": 13.8,
+        "is_neg": false,
+        "library_size": 40927,
+        "mock_exact9_reads": 8159,
+        "mock_exact9_pct": 19.94,
+        "kitome_pct": 80.06,
+        "observed_asvs": 193,
+        "shannon_raw": 4.7788
+      }
+    ],
+    "decontam_metrics": [
+      {
+        "strategy": "decontam_freq_0.1",
+        "n_taxa_evaluated": 946,
+        "n_flagged": 34,
+        "TP_contam": 34,
+        "FN_contam": 903,
+        "FP_mock_removed": 0,
+        "TN_mock_kept": 9,
+        "precision": 1.0,
+        "recall": 0.0363,
+        "f1_score": 0.07,
+        "specificity_mock": 1.0
+      },
+      {
+        "strategy": "decontam_freq_0.3",
+        "n_taxa_evaluated": 946,
+        "n_flagged": 158,
+        "TP_contam": 158,
+        "FN_contam": 779,
+        "FP_mock_removed": 0,
+        "TN_mock_kept": 9,
+        "precision": 1.0,
+        "recall": 0.1686,
+        "f1_score": 0.2886,
+        "specificity_mock": 1.0
+      },
+      {
+        "strategy": "decontam_freq_0.5",
+        "n_taxa_evaluated": 946,
+        "n_flagged": 246,
+        "TP_contam": 246,
+        "FN_contam": 691,
+        "FP_mock_removed": 0,
+        "TN_mock_kept": 9,
+        "precision": 1.0,
+        "recall": 0.2625,
+        "f1_score": 0.4159,
+        "specificity_mock": 1.0
+      },
+      {
+        "strategy": "naive_relabund_0.1pct",
+        "n_taxa_evaluated": 946,
+        "n_flagged": 580,
+        "TP_contam": 580,
+        "FN_contam": 357,
+        "FP_mock_removed": 0,
+        "TN_mock_kept": 9,
+        "precision": 1.0,
+        "recall": 0.619,
+        "f1_score": 0.7647,
+        "specificity_mock": 1.0
+      },
+      {
+        "strategy": "naive_relabund_1pct",
+        "n_taxa_evaluated": 946,
+        "n_flagged": 918,
+        "TP_contam": 918,
+        "FN_contam": 19,
+        "FP_mock_removed": 0,
+        "TN_mock_kept": 9,
+        "precision": 1.0,
+        "recall": 0.9797,
+        "f1_score": 0.9898,
+        "specificity_mock": 1.0
+      },
+      {
+        "strategy": "naive_blank_subtraction",
+        "n_taxa_evaluated": 946,
+        "n_flagged": 197,
+        "TP_contam": 194,
+        "FN_contam": 743,
+        "FP_mock_removed": 3,
+        "TN_mock_kept": 6,
+        "precision": 0.9848,
+        "recall": 0.207,
+        "f1_score": 0.3422,
+        "specificity_mock": 0.6667
+      }
+    ]
+  },
+  "stage2_beta_diversity": {
+    "permutations": 999,
+    "aitchison_pca_var_pc1_pc2": [
+      0.0999,
+      0.0649
+    ],
+    "bray_curtis_raw_unadj_dx": {
+      "R2": 0.0071,
+      "F": 1.735,
+      "p": 0.049
+    },
+    "bray_curtis_raw_adj_dx": {
+      "R2": 0.0062,
+      "F": 1.538,
+      "p": 0.074
+    },
+    "bray_curtis_raw_adj_site": {
+      "R2": 0.01,
+      "F": 1.662,
+      "p": 0.014
+    },
+    "bray_curtis_raw_betadisper": {
+      "dx_F": 6.867,
+      "dx_p": 0.003,
+      "site_F": 1.366,
+      "site_p": 0.248,
+      "mean_normal": 0.362,
+      "mean_adenoma": 0.362,
+      "mean_cancer": 0.398
+    },
+    "aitchison_genus_unadj_dx": {
+      "R2": 0.0109,
+      "F": 2.678,
+      "p": 0.001
+    },
+    "aitchison_genus_adj_dx": {
+      "R2": 0.0087,
+      "F": 2.169,
+      "p": 0.001
+    },
+    "aitchison_genus_adj_site": {
+      "R2": 0.0106,
+      "F": 1.765,
+      "p": 0.001
+    },
+    "aitchison_genus_betadisper": {
+      "dx_F": 7.644,
+      "dx_p": 0.001,
+      "site_F": 0.52,
+      "site_p": 0.652,
+      "mean_normal": 16.949,
+      "mean_adenoma": 17.437,
+      "mean_cancer": 18.262
+    },
+    "jaccard_genus_adj_dx": {
+      "R2": 0.0087,
+      "F": 2.161,
+      "p": 0.001
+    },
+    "jaccard_genus_betadisper": {
+      "dx_F": 0.855,
+      "dx_p": 0.412,
+      "site_F": 1.173,
+      "site_p": 0.327,
+      "mean_normal": 0.312,
+      "mean_adenoma": 0.311,
+      "mean_cancer": 0.318
+    },
+    "aitchison_otu_adj_dx": {
+      "R2": 0.0065,
+      "F": 1.609,
+      "p": 0.001
+    },
+    "aitchison_otu_betadisper": {
+      "dx_F": 2.205,
+      "dx_p": 0.108,
+      "site_F": 1.716,
+      "site_p": 0.173,
+      "mean_normal": 34.198,
+      "mean_adenoma": 35.257,
+      "mean_cancer": 35.237
+    }
+  },
+  "stage3_da_and_nulls": {
+    "da_method_summary": [
+      {
+        "contrast": "adenoma_vs_normal",
+        "method": "ALDEx2_GLM_Adjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 1,
+        "n_fdr_lt_05": 0,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "adenoma_vs_normal",
+        "method": "ANCOMBC2_Adjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 13,
+        "n_fdr_lt_05": 7,
+        "n_fdr_lt_05_passed_ss": 0.0
+      },
+      {
+        "contrast": "adenoma_vs_normal",
+        "method": "CLR_OLS_Adjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 5,
+        "n_fdr_lt_05": 0,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "adenoma_vs_normal",
+        "method": "CLR_OLS_Unadjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 10,
+        "n_fdr_lt_05": 0,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "adenoma_vs_normal",
+        "method": "Rarefied_Wilcoxon",
+        "n_tested": 115,
+        "n_p_lt_05": 8,
+        "n_fdr_lt_05": 0,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "adenoma_vs_normal",
+        "method": "TSS_Wilcoxon_Naive",
+        "n_tested": 115,
+        "n_p_lt_05": 11,
+        "n_fdr_lt_05": 0,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "cancer_vs_normal",
+        "method": "ALDEx2_GLM_Adjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 12,
+        "n_fdr_lt_05": 5,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "cancer_vs_normal",
+        "method": "ANCOMBC2_Adjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 17,
+        "n_fdr_lt_05": 8,
+        "n_fdr_lt_05_passed_ss": 5.0
+      },
+      {
+        "contrast": "cancer_vs_normal",
+        "method": "CLR_OLS_Adjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 22,
+        "n_fdr_lt_05": 9,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "cancer_vs_normal",
+        "method": "CLR_OLS_Unadjusted",
+        "n_tested": 115,
+        "n_p_lt_05": 27,
+        "n_fdr_lt_05": 11,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "cancer_vs_normal",
+        "method": "Rarefied_Wilcoxon",
+        "n_tested": 115,
+        "n_p_lt_05": 21,
+        "n_fdr_lt_05": 8,
+        "n_fdr_lt_05_passed_ss": null
+      },
+      {
+        "contrast": "cancer_vs_normal",
+        "method": "TSS_Wilcoxon_Naive",
+        "n_tested": 115,
+        "n_p_lt_05": 23,
+        "n_fdr_lt_05": 9,
+        "n_fdr_lt_05_passed_ss": null
+      }
+    ],
+    "null_summary": [
+      {
+        "method": "ALDEx2_GLM_Adjusted",
+        "note": "B=20, mc.samples=64",
+        "B": 20,
+        "median_fdr05": 0,
+        "mean_fdr05": 0.0,
+        "max_fdr05": 0,
+        "median_fdr05_passed_ss": null,
+        "mean_fpr_p05": 0.0191
+      },
+      {
+        "method": "ANCOMBC2_Adjusted",
+        "note": "B=20, struc_zero=FALSE, pseudo_sens=TRUE",
+        "B": 20,
+        "median_fdr05": 5,
+        "mean_fdr05": 4.6,
+        "max_fdr05": 10,
+        "median_fdr05_passed_ss": 0.0,
+        "mean_fpr_p05": 0.1322
+      },
+      {
+        "method": "CLR_OLS_Adjusted",
+        "note": "B=50",
+        "B": 50,
+        "median_fdr05": 0,
+        "mean_fdr05": 0.0,
+        "max_fdr05": 0,
+        "median_fdr05_passed_ss": null,
+        "mean_fpr_p05": 0.0438
+      },
+      {
+        "method": "CLR_OLS_Unadjusted",
+        "note": "B=50",
+        "B": 50,
+        "median_fdr05": 0,
+        "mean_fdr05": 0.04,
+        "max_fdr05": 1,
+        "median_fdr05_passed_ss": null,
+        "mean_fpr_p05": 0.0607
+      },
+      {
+        "method": "Rarefied_Wilcoxon",
+        "note": "B=50",
+        "B": 50,
+        "median_fdr05": 0,
+        "mean_fdr05": 0.0,
+        "max_fdr05": 0,
+        "median_fdr05_passed_ss": null,
+        "mean_fpr_p05": 0.04
+      },
+      {
+        "method": "TSS_Wilcoxon_Naive",
+        "note": "B=50",
+        "B": 50,
+        "median_fdr05": 0,
+        "mean_fdr05": 0.02,
+        "max_fdr05": 1,
+        "median_fdr05_passed_ss": null,
+        "mean_fpr_p05": 0.0558
+      }
+    ],
+    "ancombc2_passed_ss_null_mean": 0.45,
+    "ancombc2_passed_ss_null_max": 2,
+    "ancombc2_passed_ss_null_fwer": 0.35,
+    "rarefied_wilcoxon_active87_fpr": 0.0529,
+    "ancombc2_cancer_hits": [
+      {
+        "taxon": "Peptostreptococcus",
+        "effect": 2.776951209097744,
+        "p_value": 3.595826883329154e-12,
+        "q_value": 4.135200915828527e-10,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": true
+      },
+      {
+        "taxon": "Porphyromonas",
+        "effect": 2.5321929634804405,
+        "p_value": 3.763045818364969e-11,
+        "q_value": 2.163751345559857e-09,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": true
+      },
+      {
+        "taxon": "Parvimonas",
+        "effect": 1.9180125129139267,
+        "p_value": 5.0508249378012806e-08,
+        "q_value": 1.9361495594904912e-06,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": true
+      },
+      {
+        "taxon": "Fusobacterium",
+        "effect": 1.5299882624535046,
+        "p_value": 1.0223259017898962e-05,
+        "q_value": 0.00029391869676459513,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": true
+      },
+      {
+        "taxon": "Succiniclasticum",
+        "effect": 1.4866360054103078,
+        "p_value": 7.455713280827834e-05,
+        "q_value": 0.001714814054590402,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": false
+      },
+      {
+        "taxon": "Pasteurellaceae_unclassified",
+        "effect": -1.1445933905206631,
+        "p_value": 0.00047939383663296055,
+        "q_value": 0.00918838186879841,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": true
+      },
+      {
+        "taxon": "Alloprevotella",
+        "effect": 1.1323561403358264,
+        "p_value": 0.0015372048027646073,
+        "q_value": 0.025254078902561403,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": false
+      },
+      {
+        "taxon": "Sutterella",
+        "effect": -1.0439234370761548,
+        "p_value": 0.002132960916463458,
+        "q_value": 0.030661313174162205,
+        "method": "ANCOMBC2_Adjusted",
+        "contrast": "cancer_vs_normal",
+        "passed_ss": false
+      }
+    ]
+  },
+  "stage5_perturbations": {
+    "p3_hrnormal_vs_normal_fdr05": 0,
+    "p3_hrnormal_vs_normal_p05": 7,
+    "verdict_counts": {
+      "ARTIFACT_OR_CONFOUNDED": 9,
+      "ROBUST": 4,
+      "FRAGILE": 3,
+      "CONTEXT_OR_PROXY_DEPENDENT": 2
+    },
+    "headline_hypotheses": [
+      {
+        "id": "H1",
+        "label": "Compositional DA disagreement & ANCOM-BC2 passed_ss null rescue",
+        "verdict": "ROBUST",
+        "evidence": "ANCOM-BC2 raw q<0.05 yielded median 5 false positives (mean 4.60, FPR=0.1322) under Site-stratified null vs. median 0 (mean 0.45, max 2, 7/20 runs >=1 FP) with passed_ss; adenoma hits dropped 7->0."
+      },
+      {
+        "id": "H2",
+        "label": "Beta-diversity Site confounding & Anna Karenina dispersion trap",
+        "verdict": "ROBUST",
+        "evidence": "Bray-Curtis raw dx shifted from p=0.049 (unadjusted) to p=0.074 (adjusted margin) with significant dispersion heterogeneity (betadisper p=0.003)."
+      },
+      {
+        "id": "H3",
+        "label": "decontam high-specificity kitome triage & naive blank-subtraction cross-talk trap",
+        "verdict": "ROBUST",
+        "evidence": "Cohort B pooled modes removed 12.79%-15.76% of Salter reads with 0/82 HOMD FP; Cohort C decontam removed 0/9 mock ASVs vs. 3/9 destroyed by naive blank subtraction (caveat: low recall 0.036-0.263 at n=9)."
+      },
+      {
+        "id": "H4",
+        "label": "CRC biomarker perturbation stability (18 union genera, P1-P5)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT",
+        "evidence": "Counts: {'ARTIFACT_OR_CONFOUNDED': 9, 'ROBUST': 4, 'FRAGILE': 3, 'CONTEXT_OR_PROXY_DEPENDENT': 2}. Core oral-origin pathobionts (e.g., Peptostreptococcus, Porphyromonas, Parvimonas, Fusobacterium) dominate robust calls; HRN vs Normal FDR<0.05 = 0."
+      }
+    ],
+    "robust_genera": [
+      "Peptostreptococcus",
+      "Porphyromonas",
+      "Parvimonas",
+      "Fusobacterium"
+    ]
+  },
+  "blind_spots": [
+    "No negative extraction blanks are provided in Baxter GLNE007 (Cohort A), so kitome contamination cannot be tested directly inside the CRC cohort.",
+    "Processed 16S OTU/ASV tables do not include raw FASTQ reads for re-verifying chimera filtering, primer trimming, or host-read depletion.",
+    "Baxter GLNE007 lacks sequencing batch/run/flowcell IDs beyond recruitment Site, so within-site technical plate effects remain unobservable.",
+    "Diet, bowel transit time, stool consistency (Bristol score), and detailed antibiotic timing are absent from Baxter GLNE007 public metadata.",
+    "Karstens mock dilution (Cohort C) contains n = 1 extraction blank, preventing prevalence-mode decontam testing on that cohort."
+  ],
+  "untested_space": [
+    "Mechanistic causality between oral-origin pathobionts and colorectal carcinogenesis cannot be established from cross-sectional stool 16S data.",
+    "External independent CRC cohort validation (e.g., Zeller/Wirbel shotgun metagenomics) is not executed in this repository.",
+    "Strain-level resolution and functional metabolic pathways (e.g., fadA, bft toxins, butyrate synthesis) are unobservable from V4 16S OTU tables.",
+    "Optimal recall of decontam frequency mode in high-diversity clinical low-biomass samples requires larger sample sizes than the n = 9 Karstens titration."
+  ]
+}
