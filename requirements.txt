@@ -29,6 +29,7 @@ pygments==2.21.1
 pyparsing==3.3.4
 pytest==9.2.0
 python-dateutil==4.0.0
+PyYAML==6.0.5
 requests==2.34.2
 scikit-bio==0.7.4
 scikit-learn==1.10.0

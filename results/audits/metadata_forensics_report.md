@@ -1,6 +1,6 @@
 # Stage 01 Zero-Trust Metadata Forensics Report (`v3.0`)
 
-- **Generated (UTC):** `2026-12-31T07:11:38.076815+00:00`
+- **Generated (UTC):** `2027-01-01T18:35:05.428901+00:00`
 - **Severity Counts:** `BLOCKER = 0`, `MAJOR = 3`, `MINOR = 2`
 
 ## Cohort A: Baxter et al. (2016) GLNE007 CRC 16S

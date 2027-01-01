@@ -1,0 +1,34 @@
+seed: 42
+
+input:
+  counts: "feature_table.tsv"
+  metadata: "metadata.tsv"
+  taxonomy: "taxonomy.tsv"
+
+metadata:
+  sample_id: "sample_id"
+  condition: "condition"
+  reference_level: "control"
+  case_level: "case"
+  site: "site"
+  batch: "batch"
+  covariates:
+    - "age"
+    - "sex"
+    - "bmi"
+
+controls:
+  negative_control: "is_blank"
+  dna_concentration: "dna_concentration"
+
+analysis:
+  beta_diversity: true
+  differential_abundance: true
+  contamination_audit: true
+  null_calibration: true
+
+parameters:
+  prevalence_cutoff: 0.10
+  clr_pseudocount: 0.5
+  b_fast_null: 200
+  alpha_fdr: 0.05

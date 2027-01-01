@@ -1,0 +1,26 @@
+# Default benchmark configuration for microbiome-compositional-forensics (v2.0.0)
+mode: benchmark
+seed: 42
+
+input:
+  manifest: "data/raw/manifest_sha256.json"
+  processed_dir: "data/processed"
+  results_dir: "results"
+
+cohorts:
+  cohort_a: "Baxter et al. 2016 (GLNE007 CRC 16S, PMID 27056827)"
+  cohort_b: "Davis et al. 2018 / Proctor et al. 2018 (Oral 16S, PMID 30558773, 29445129)"
+  cohort_c: "Karstens et al. 2019 (ZymoBIOMICS Mock Dilution, PMID 31164453)"
+
+parameters:
+  prevalence_cutoff: 0.10
+  clr_pseudocount: 0.5
+  permanova_permutations: 999
+  primary_distance: "Aitchison_Genus"
+  b_fast_null: 500
+  b_heavy_null: 100
+  aldex2_mc_samples: 128
+  ancombc2_struc_zero: true
+  ancombc2_neg_lb: true
+  ancombc2_pseudo_sens: true
+  alpha_fdr: 0.05

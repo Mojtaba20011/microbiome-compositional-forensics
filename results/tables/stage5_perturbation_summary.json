@@ -15,6 +15,10 @@
     "n_genera_p05": 7,
     "n_genera_fdr05": 0
   },
+  "p4_nonlinearity_summary": {
+    "n_candidates_nonlin_p05": 7,
+    "n_candidates_nonlin_q05": 4
+  },
   "p4_cancer_fit_spearman": [
     {
       "taxon": "Alloprevotella",
@@ -153,7 +157,7 @@
       "best_otu_p": 0.359885240235794,
       "best_otu_q": 0.793596789995718,
       "same_sign": false,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Anaerococcus",
@@ -164,7 +168,7 @@
       "best_otu_p": 3.21192974131124e-06,
       "best_otu_q": 0.000306739290295224,
       "same_sign": true,
-      "otu_replicated_q05": true
+      "otu_concordant_q05": true
     },
     {
       "taxon": "Anaerostipes",
@@ -175,7 +179,7 @@
       "best_otu_p": 0.0848803561554136,
       "best_otu_q": 0.450337445157889,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Betaproteobacteria_unclassified",
@@ -186,7 +190,7 @@
       "best_otu_p": 0.0137549184709607,
       "best_otu_q": 0.202091494457961,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Fusobacterium",
@@ -197,7 +201,7 @@
       "best_otu_p": 1.38478451420597e-10,
       "best_otu_q": 1.58696305328004e-08,
       "same_sign": true,
-      "otu_replicated_q05": true
+      "otu_concordant_q05": true
     },
     {
       "taxon": "Gemella",
@@ -208,7 +212,7 @@
       "best_otu_p": 0.0171625455589141,
       "best_otu_q": 0.21378562185343,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Lachnospiraceae_unclassified",
@@ -219,7 +223,7 @@
       "best_otu_p": 0.00267209349835756,
       "best_otu_q": 0.0900652690916989,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Methylobacterium",
@@ -230,7 +234,7 @@
       "best_otu_p": 0.122590751434258,
       "best_otu_q": 0.543761917414224,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Mogibacterium",
@@ -241,7 +245,7 @@
       "best_otu_p": 0.204646302235441,
       "best_otu_q": 0.670406646395489,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Parvimonas",
@@ -252,7 +256,7 @@
       "best_otu_p": 6.23524228987146e-14,
       "best_otu_q": 1.19093127736545e-11,
       "same_sign": true,
-      "otu_replicated_q05": true
+      "otu_concordant_q05": true
     },
     {
       "taxon": "Pasteurellaceae_unclassified",
@@ -263,7 +267,7 @@
       "best_otu_p": 0.00053568872927441,
       "best_otu_q": 0.0306949641874237,
       "same_sign": true,
-      "otu_replicated_q05": true
+      "otu_concordant_q05": true
     },
     {
       "taxon": "Peptococcus",
@@ -274,7 +278,7 @@
       "best_otu_p": 0.117673113558274,
       "best_otu_q": 0.542203194194961,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Peptostreptococcus",
@@ -285,7 +289,7 @@
       "best_otu_p": 2.63616266973859e-20,
       "best_otu_q": 1.51052120976021e-17,
       "same_sign": true,
-      "otu_replicated_q05": true
+      "otu_concordant_q05": true
     },
     {
       "taxon": "Porphyromonas",
@@ -296,7 +300,7 @@
       "best_otu_p": 1.8184059457805e-17,
       "best_otu_q": 5.20973303466112e-15,
       "same_sign": true,
-      "otu_replicated_q05": true
+      "otu_concordant_q05": true
     },
     {
       "taxon": "Rothia",
@@ -307,14 +311,14 @@
       "best_otu_p": 0.0106218535452291,
       "best_otu_q": 0.169064502261564,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Subdoligranulum",
       "ref_effect": -0.202752167861025,
       "n_otus_tested": 0,
       "same_sign": false,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Succiniclasticum",
@@ -325,7 +329,7 @@
       "best_otu_p": 0.30573777526475,
       "best_otu_q": 0.739407785389965,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     },
     {
       "taxon": "Sutterella",
@@ -336,7 +340,7 @@
       "best_otu_p": 0.240846691896828,
       "best_otu_q": 0.690133788035197,
       "same_sign": true,
-      "otu_replicated_q05": false
+      "otu_concordant_q05": false
     }
   ]
 }

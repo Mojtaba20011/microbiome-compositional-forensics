@@ -1,0 +1,5 @@
+pseudocount,n_tested,n_fdr05_cancer,spearman_rho_vs_0.5,max_abs_effect_diff,jaccard_vs_0.5,hits_cancer
+pc_0.1,115,10,0.9873,0.4468,0.9,Anaerococcus;Bacteroides;Betaproteobacteria_unclassified;Fusobacterium;Lachnospiraceae_unclassified;Parvimonas;Pasteurellaceae_unclassified;Peptostreptococcus;Porphyromonas;Rothia
+pc_0.5,115,9,1,0,1,Anaerococcus;Betaproteobacteria_unclassified;Fusobacterium;Lachnospiraceae_unclassified;Parvimonas;Pasteurellaceae_unclassified;Peptostreptococcus;Porphyromonas;Rothia
+pc_1.0,115,7,0.9963,0.1953,0.7778,Anaerococcus;Fusobacterium;Lachnospiraceae_unclassified;Parvimonas;Pasteurellaceae_unclassified;Peptostreptococcus;Porphyromonas
+CZM,115,10,0.9895,0.6144,0.9,Anaerococcus;Bacteroides;Betaproteobacteria_unclassified;Fusobacterium;Lachnospiraceae_unclassified;Parvimonas;Pasteurellaceae_unclassified;Peptostreptococcus;Porphyromonas;Rothia

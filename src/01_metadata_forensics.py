@@ -116,7 +116,7 @@ def parse_genus_clean(raw_tax: str) -> str:
         return "Bacteria_unclassified"
     # Typical order: Kingdom, Phylum, Class, Order, Family, Genus
     cleaned = [p.replace(" ", "_") for p in parts]
-    genus = cleaned[-1] if len(cleaned) >= 6 else cleaned[-1]
+    genus = cleaned[-1]
     if genus.lower().endswith("unclassified") or genus.lower() in ("unknown", "na", ""):
         # Walk backwards to find deepest classified rank
         for rank in reversed(cleaned[:-1]):
@@ -329,8 +329,13 @@ def audit_baxter(ledger: List[Dict[str, Any]]) -> Dict[str, Any]:
         shared_hi = min(v["q95"] for v in q_dict.values())
         overlap[c] = {"by_dx": q_dict, "shared_q05_q95": [shared_lo, shared_hi], "has_overlap": shared_lo < shared_hi}
 
-    # Design matrix rank & VIF for core model (complete cases)
+    # Design matrix rank & VIF for core model (complete cases, aligned with R reference levels)
     cc = meta_clean.loc[meta_clean["complete_covariates"] == 1, core_covs].copy()
+    cc["dx"] = pd.Categorical(cc["dx"], categories=["normal", "adenoma", "cancer"])
+    site_levels = ["Dana Farber"] + sorted(s for s in cc["Site"].unique() if s != "Dana Farber")
+    cc["Site"] = pd.Categorical(cc["Site"], categories=site_levels)
+    gender_levels = ["f"] + sorted(g for g in cc["Gender"].unique() if g != "f")
+    cc["Gender"] = pd.Categorical(cc["Gender"], categories=gender_levels)
     X = pd.get_dummies(cc, columns=["dx", "Site", "Gender"], drop_first=True, dtype=float)
     X_int = np.column_stack([np.ones(len(X)), X.to_numpy()])
     rank = int(np.linalg.matrix_rank(X_int))

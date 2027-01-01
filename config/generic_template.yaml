@@ -1,0 +1,37 @@
+# Generic pipeline configuration template for custom client datasets
+# Run with: python src/run_pipeline.py --mode generic --config path/to/config.yaml --out-dir results/client_audit
+
+seed: 42
+
+input:
+  counts: "feature_table.tsv"     # Samples x Features count matrix (integer >= 0) with sample_id column
+  metadata: "metadata.tsv"        # Sample metadata TSV with sample_id column
+  taxonomy: "taxonomy.tsv"        # Optional taxonomy TSV with taxon_id column
+
+metadata:
+  sample_id: "sample_id"
+  condition: "condition"          # Primary binary or multi-group target column
+  reference_level: "control"      # Reference level for condition contrasts
+  case_level: "case"              # Primary case level for differential abundance
+  site: "site"                    # Optional center/site column for confounding & stratified null
+  batch: "batch"                  # Optional sequencing batch/plate column
+  covariates:                     # Optional adjustment covariates (numeric or categorical)
+    - "age"
+    - "sex"
+    - "bmi"
+
+controls:
+  negative_control: "is_blank"           # Optional boolean/0-1 column indicating extraction blanks
+  dna_concentration: "dna_concentration" # Optional numeric DNA concentration column (ng/uL)
+
+analysis:
+  beta_diversity: true
+  differential_abundance: true
+  contamination_audit: true
+  null_calibration: true
+
+parameters:
+  prevalence_cutoff: 0.10
+  clr_pseudocount: 0.5
+  b_fast_null: 500
+  alpha_fdr: 0.05

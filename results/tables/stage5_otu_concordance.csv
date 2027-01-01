@@ -1,4 +1,4 @@
-taxon,ref_effect,n_otus_tested,best_otu_id,best_otu_effect,best_otu_p,best_otu_q,same_sign,otu_replicated_q05
+taxon,ref_effect,n_otus_tested,best_otu_id,best_otu_effect,best_otu_p,best_otu_q,same_sign,otu_concordant_q05
 Alloprevotella,0.3423643315695448,1,Otu000889,-0.0831021771385362,0.3598852402357937,0.793596789995718,FALSE,FALSE
 Anaerococcus,0.5268327207687917,1,Otu000498,0.5461088295749167,3.2119297413112447e-6,3.067392902952239e-4,TRUE,TRUE
 Anaerostipes,-0.37821060915003046,2,Otu000008,-0.38903441351734475,0.08488035615541362,0.45033744515788887,TRUE,FALSE

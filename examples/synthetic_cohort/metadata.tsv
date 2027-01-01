@@ -1,0 +1,45 @@
+sample_id	condition	site	batch	age	sex	bmi	is_blank	dna_concentration
+S001	control	SiteA	B1	60.4	m	22.5	False	131.3
+S002	control	SiteA	B1	49.7	f	29.9	False	111.5
+S003	control	SiteA	B1	64.0	f	19.3	False	70.3
+S004	control	SiteA	B1	65.5	m	24.7	False	137.1
+S005	control	SiteA	B1	42.4	m	26.7	False	119.0
+S006	control	SiteA	B1	47.6	m	28.3	False	113.1
+S007	control	SiteA	B1	59.0	f	28.8	False	87.7
+S008	control	SiteA	B1	55.5	f	29.2	False	70.9
+S009	control	SiteA	B1	57.9	m	24.6	False	54.2
+S010	control	SiteA	B1	51.2	m	24.2	False	130.7
+S011	case	SiteA	B1	65.0	f	29.4	False	88.3
+S012	case	SiteA	B1	64.2	m	25.2	False	64.2
+S013	case	SiteA	B1	58.5	m	20.9	False	74.1
+S014	case	SiteA	B1	67.0	f	21.5	False	100.0
+S015	case	SiteA	B1	61.7	m	22.3	False	61.8
+S016	case	SiteA	B1	51.1	f	28.0	False	126.4
+S017	case	SiteA	B1	61.0	f	26.6	False	117.1
+S018	case	SiteA	B1	50.3	m	28.8	False	113.3
+S019	case	SiteA	B1	65.0	m	24.3	False	86.0
+S020	case	SiteA	B1	57.6	f	26.6	False	104.6
+S021	control	SiteB	B2	56.5	m	28.5	False	100.5
+S022	control	SiteB	B2	52.6	f	24.8	False	106.7
+S023	control	SiteB	B2	67.8	m	27.8	False	53.0
+S024	control	SiteB	B2	56.8	f	23.4	False	84.5
+S025	control	SiteB	B2	54.6	m	24.5	False	49.0
+S026	control	SiteB	B2	55.2	m	24.5	False	91.9
+S027	control	SiteB	B2	62.3	m	21.2	False	76.3
+S028	control	SiteB	B2	60.9	m	27.9	False	58.7
+S029	control	SiteB	B2	61.3	f	24.1	False	54.8
+S030	control	SiteB	B2	61.4	m	26.0	False	100.8
+S031	case	SiteB	B2	75.1	f	27.9	False	61.2
+S032	case	SiteB	B2	54.7	m	27.8	False	132.9
+S033	case	SiteB	B2	53.9	m	28.7	False	100.2
+S034	case	SiteB	B2	51.5	f	25.6	False	78.0
+S035	case	SiteB	B2	62.9	m	24.3	False	101.1
+S036	case	SiteB	B2	67.0	m	25.7	False	47.2
+S037	case	SiteB	B2	57.1	f	19.3	False	136.1
+S038	case	SiteB	B2	51.3	f	20.2	False	90.8
+S039	case	SiteB	B2	51.4	f	20.7	False	119.4
+S040	case	SiteB	B2	63.2	f	22.0	False	52.9
+BLK01	blank	Blank	B1		NA		True	10.3
+BLK02	blank	Blank	B1		NA		True	10.0
+BLK03	blank	Blank	B2		NA		True	9.9
+BLK04	blank	Blank	B2		NA		True	11.9

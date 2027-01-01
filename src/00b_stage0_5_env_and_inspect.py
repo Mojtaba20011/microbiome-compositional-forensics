@@ -45,15 +45,17 @@ def run_r_export() -> None:
     if os.name == "nt":
         wsl_script = to_wsl_path(R_EXPORT_SCRIPT)
         wsl_root = to_wsl_path(REPO_ROOT)
+        wsl_distro = os.environ.get("WSL_DISTRO", "Ubuntu-24.04")
+        r_conda_env = os.environ.get("R_CONDA_ENV", "microbiome-r")
         micromamba_bin = os.environ.get("MICROMAMBA_BIN", "micromamba")
         cmd = [
             "wsl",
             "-d",
-            "Ubuntu-24.04",
+            wsl_distro,
             "--",
             "bash",
             "-lc",
-            f'PATH="$HOME/.local/bin:$PATH" {micromamba_bin} run -n microbiome-r Rscript "{wsl_script}" --repo-root "{wsl_root}"',
+            f'PATH="$HOME/.local/bin:$PATH" {micromamba_bin} run -n {r_conda_env} Rscript "{wsl_script}" --repo-root "{wsl_root}"',
         ]
     else:
         cmd = ["Rscript", str(R_EXPORT_SCRIPT), "--repo-root", str(REPO_ROOT)]

@@ -1,6 +1,8 @@
 # Stage 4: Kitome & Low-Biomass Decontamination Audit (decontam).
-# Part A: Cohort B (Davis/Proctor Oral 16S) vs Salter (2014) + HOMD ground truth.
-# Part B: Cohort C (Karstens Mock Dilution D0-D8 + Blank) vs 9 exact ZymoBIOMICS ASVs.
+# Part A: Cohort B (Davis/Proctor Oral 16S) — Reference-based Proxy Benchmark
+#         against Salter (2014) & HOMD reference lists (NOT definitive ground truth).
+# Part B: Cohort C (Karstens Mock Dilution D0-D8 + n=1 Blank) — Exact ZymoBIOMICS
+#         9-ASV Mock Titration (frequency mode only; prevalence mode unavailable at n_blank=1).
 
 set.seed(42L)
 
@@ -32,14 +34,20 @@ get_repo_root <- function() {
 
 safe_div <- function(a, b) ifelse(b == 0, NA_real_, a / b)
 
+binom_ci <- function(k, n, conf = 0.95) {
+  if (is.na(k) || is.na(n) || n <= 0) {
+    return(c(NA_real_, NA_real_))
+  }
+  as.numeric(stats::binom.test(as.integer(k), as.integer(n), conf.level = conf)$conf.int)
+}
+
 run_oral_audit <- function(repo_root, tab_dir) {
-  cat("[RUN] Stage 4A: Davis/Proctor Oral 16S decontam benchmark...\n")
+  cat("[RUN] Stage 4A: Davis/Proctor Oral 16S Reference-based Proxy Benchmark...\n")
   raw_b <- file.path(repo_root, "data", "raw", "davis_oral_decontam")
   env <- new.env(parent = emptyenv())
   load(file.path(raw_b, "hypo_sa1_0001_DADA2_ps_new.Rdata"), envir = env)
   ps_raw <- env$ps
 
-  # Apply documented forensics cleaning
   sd_raw <- as(sample_data(ps_raw), "data.frame")
   keep_s <- (as.character(sd_raw$X.SampleID) != "P1104C08703R00") &
             (as.character(sd_raw$Extraction.Protocol) == "plate") &
@@ -53,7 +61,7 @@ run_oral_audit <- function(repo_root, tab_dir) {
   sd$is.neg <- sd$Sample_or_Control == "Control Sample"
   sample_data(ps) <- sample_data(sd)
 
-  # Orthogonal reference databases
+  # Orthogonal reference proxy databases (NOT sample-level ground truth)
   tax_ann <- readr::read_csv(file.path(raw_b, "TAXannotate.csv"), show_col_types = FALSE)
   salter <- readr::read_csv(file.path(raw_b, "contamination_database.csv"), show_col_types = FALSE)
   homd <- readr::read_csv(file.path(raw_b, "oral_database.csv"), show_col_types = FALSE)
@@ -103,26 +111,33 @@ run_oral_audit <- function(repo_root, tab_dir) {
       )
     }
     flagged <- ifelse(is.na(res$contaminant), FALSE, res$contaminant)
-    tp <- sum(flagged & ref_class == "Salter_only")
-    fn <- sum(!flagged & ref_class == "Salter_only")
-    fp <- sum(flagged & ref_class == "HOMD_only")
-    tn_cnt <- sum(!flagged & ref_class == "HOMD_only")
+    s_flag <- sum(flagged & ref_class == "Salter_only")
+    s_unflag <- sum(!flagged & ref_class == "Salter_only")
+    h_flag <- sum(flagged & ref_class == "HOMD_only")
+    h_pres <- sum(!flagged & ref_class == "HOMD_only")
+    s_ci <- binom_ci(s_flag, s_flag + s_unflag)
+    h_ci <- binom_ci(h_pres, h_pres + h_flag)
     salter_reads_rm <- sum(reads_in_true[flagged & ref_class == "Salter_only"])
     homd_reads_rm <- sum(reads_in_true[flagged & ref_class == "HOMD_only"])
+
     rows[[m$name]] <- tibble(
       mode = m$name,
       method = m$method,
       threshold = m$threshold,
       batch = ifelse(is.null(m$batch), "pooled", m$batch),
       n_flagged_total = sum(flagged),
-      TP_salter = tp,
-      FN_salter = fn,
-      FP_homd = fp,
-      TN_homd = tn_cnt,
-      sensitivity = round(safe_div(tp, tp + fn), 4),
-      specificity = round(safe_div(tn_cnt, tn_cnt + fp), 4),
-      precision = round(safe_div(tp, tp + fp), 4),
-      fpr = round(safe_div(fp, fp + tn_cnt), 4),
+      salter_proxy_flagged = s_flag,
+      salter_proxy_unflagged = s_unflag,
+      homd_proxy_flagged = h_flag,
+      homd_proxy_preserved = h_pres,
+      salter_proxy_agreement = round(safe_div(s_flag, s_flag + s_unflag), 4),
+      salter_proxy_agreement_ci95_low = round(s_ci[1], 4),
+      salter_proxy_agreement_ci95_high = round(s_ci[2], 4),
+      homd_proxy_preservation = round(safe_div(h_pres, h_pres + h_flag), 4),
+      homd_proxy_preservation_ci95_low = round(h_ci[1], 4),
+      homd_proxy_preservation_ci95_high = round(h_ci[2], 4),
+      proxy_precision = round(safe_div(s_flag, s_flag + h_flag), 4),
+      proxy_fpr = round(safe_div(h_flag, h_flag + h_pres), 4),
       pct_salter_reads_removed = round(100 * safe_div(salter_reads_rm, total_salter_reads), 2),
       pct_homd_reads_removed = round(100 * safe_div(homd_reads_rm, total_homd_reads), 2)
     )
@@ -130,15 +145,20 @@ run_oral_audit <- function(repo_root, tab_dir) {
 
   bench_df <- bind_rows(rows)
   readr::write_csv(bench_df, file.path(tab_dir, "stage4_oral_decontam_benchmark.csv"))
+  n_both <- sum(ref_class == "Both")
+  n_neither <- sum(ref_class == "Neither")
   list(
+    benchmark_type = "reference_based_proxy_benchmark",
+    note = "Salter (2014) and HOMD are reference proxy lists, not sample-level definitive ground truth.",
     n_samples_clean = nsamples(ps),
     n_true_samples = sum(!sd$is.neg),
     n_controls = sum(sd$is.neg),
     n_taxa_clean = ntaxa(ps),
     n_salter_only_asvs = sum(ref_class == "Salter_only"),
     n_homd_only_asvs = sum(ref_class == "HOMD_only"),
-    n_both_asvs = sum(ref_class == "Both"),
-    n_neither_asvs = sum(ref_class == "Neither"),
+    n_both_asvs = n_both,
+    n_neither_asvs = n_neither,
+    pct_unclassifiable_asvs = round(100 * (n_both + n_neither) / ntaxa(ps), 2),
     total_salter_only_reads_true_samples = as.numeric(total_salter_reads),
     total_homd_only_reads_true_samples = as.numeric(total_homd_reads),
     benchmark = bench_df
@@ -146,7 +166,7 @@ run_oral_audit <- function(repo_root, tab_dir) {
 }
 
 run_mock_audit <- function(repo_root, tab_dir) {
-  cat("[RUN] Stage 4B: Karstens Mock Dilution decontam benchmark...\n")
+  cat("[RUN] Stage 4B: Karstens Mock Dilution titration benchmark (n_blanks=1, freq mode only)...\n")
   raw_c <- file.path(repo_root, "data", "raw", "karstens_mock_dilution")
   env <- new.env(parent = emptyenv())
   load(file.path(raw_c, "mockDilutions.RData"), envir = env)
@@ -158,7 +178,6 @@ run_mock_audit <- function(repo_root, tab_dir) {
   if (taxa_are_rows(ps_all)) otu_all <- t(otu_all)
   sd_all <- as(sample_data(ps_all), "data.frame")
 
-  # Raw dilution curve (all 10 samples including Blank)
   is_mock_all <- colnames(otu_all) %in% exact_mock
   rs_all <- rowSums(otu_all)
   raw_curve <- tibble(
@@ -175,7 +194,7 @@ run_mock_audit <- function(repo_root, tab_dir) {
   )
   readr::write_csv(raw_curve, file.path(tab_dir, "stage4_mock_dilution_curve.csv"))
 
-  # Subset to D0-D8 (n = 9) with non-zero taxa for decontam frequency & naive benchmarks
+  # Subset to D0-D8 (n = 9) with non-zero taxa for frequency & naive benchmarks
   ps_mock <- prune_samples(!sd_all$is.neg, ps_all)
   ps_mock <- prune_taxa(taxa_sums(ps_mock) > 0, ps_mock)
   otu_m <- as(otu_table(ps_mock), "matrix")
@@ -184,7 +203,7 @@ run_mock_audit <- function(repo_root, tab_dir) {
   is_mock_m <- taxa_m %in% exact_mock
   is_contam_truth <- !is_mock_m
 
-  # Blank reads aligned to taxa_m for naive blank subtraction
+  n_blanks <- sum(sd_all$is.neg)
   blank_row <- otu_all[which(sd_all$is.neg)[1], taxa_m]
   rel_m <- sweep(otu_m, 1, rowSums(otu_m), "/")
   max_rel <- apply(rel_m, 2, max)
@@ -216,7 +235,11 @@ run_mock_audit <- function(repo_root, tab_dir) {
     tn_cnt <- sum(!fl & is_mock_m)
     prec <- safe_div(tp, tp + fp)
     rec <- safe_div(tp, tp + fn)
+    spec <- safe_div(tn_cnt, tn_cnt + fp)
     f1 <- ifelse(is.na(prec) || is.na(rec) || (prec + rec) == 0, NA_real_, 2 * prec * rec / (prec + rec))
+    prec_ci <- binom_ci(tp, tp + fp)
+    rec_ci <- binom_ci(tp, tp + fn)
+    spec_ci <- binom_ci(tn_cnt, tn_cnt + fp)
 
     metric_rows[[nm]] <- tibble(
       strategy = nm,
@@ -227,9 +250,15 @@ run_mock_audit <- function(repo_root, tab_dir) {
       FP_mock_removed = fp,
       TN_mock_kept = tn_cnt,
       precision = round(prec, 4),
+      precision_ci95_low = round(prec_ci[1], 4),
+      precision_ci95_high = round(prec_ci[2], 4),
       recall = round(rec, 4),
+      recall_ci95_low = round(rec_ci[1], 4),
+      recall_ci95_high = round(rec_ci[2], 4),
       f1_score = round(f1, 4),
-      specificity_mock = round(safe_div(tn_cnt, tn_cnt + fp), 4)
+      specificity_mock = round(spec, 4),
+      specificity_ci95_low = round(spec_ci[1], 4),
+      specificity_ci95_high = round(spec_ci[2], 4)
     )
 
     otu_clean <- otu_m[, !fl, drop = FALSE]
@@ -253,6 +282,10 @@ run_mock_audit <- function(repo_root, tab_dir) {
   readr::write_csv(post_df, file.path(tab_dir, "stage4_mock_postclean_curve.csv"))
 
   list(
+    benchmark_type = "mock_dilution_titration_frequency_only",
+    n_blanks = as.integer(n_blanks),
+    prevalence_mode_available = (n_blanks >= 2L),
+    note = "Only n=1 extraction blank available; prevalence-mode decontam cannot be evaluated reliably on Cohort C.",
     n_dilution_samples = nrow(otu_m),
     n_taxa_in_dilutions = ncol(otu_m),
     n_exact_mock_asvs = sum(is_mock_m),
@@ -278,9 +311,11 @@ main <- function() {
     cohort_b_oral = oral_res,
     cohort_c_mock = mock_res
   )
-  jsonlite::write_json(summary_json, file.path(tab_dir, "stage4_decontam_summary.json"),
-                       auto_unbox = TRUE, pretty = TRUE)
-  cat("[OK] Stage 4 decontam kitome audit complete.\n")
+  jsonlite::write_json(
+    summary_json, file.path(tab_dir, "stage4_decontam_summary.json"),
+    auto_unbox = TRUE, pretty = TRUE
+  )
+  cat("[OK] Stage 4 decontam audit complete (Proxy Benchmark + 95% Clopper-Pearson CIs).\n")
 }
 
 main()

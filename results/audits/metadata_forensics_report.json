@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "stage": "01_metadata_forensics",
-  "generated_at_utc": "2026-12-31T07:11:38.076815+00:00",
+  "generated_at_utc": "2027-01-01T18:35:05.428901+00:00",
   "seed": 42,
   "severity_counts": {
     "BLOCKER": 0,
@@ -284,11 +284,11 @@
         "vifs": {
           "Age": 1.2357695992518853,
           "BMI": 1.062274454907437,
-          "dx_cancer": 1.5342426380542162,
-          "dx_normal": 1.7316488457951444,
+          "dx_adenoma": 1.8264320242658632,
+          "dx_cancer": 1.5624095471322288,
           "Site_MD Anderson": 1.5761763164390574,
-          "Site_Toronto": 1.9795933243226533,
-          "Site_U Michigan": 1.5337559154094267,
+          "Site_Toronto": 1.9795933243226536,
+          "Site_U Michigan": 1.533755915409427,
           "Gender_m": 1.0853606470479842
         }
       },

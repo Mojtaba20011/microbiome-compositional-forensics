@@ -1,4 +1,4 @@
-name: CI - Syntax, Smoke Tests, and Hash Lock
+name: CI - Lint, Syntax, Tests, and Hash Lock
 
 on:
   push:
@@ -18,23 +18,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install lightweight test dependencies
+      - name: Install lightweight test and lint dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest pandas numpy scipy statsmodels scikit-learn psutil
+          pip install pytest ruff PyYAML pandas numpy scipy statsmodels scikit-learn psutil
+
+      - name: Lint with ruff
+        run: |
+          ruff check src tests
 
       - name: Compile-check all pipeline scripts
         run: |
-          python -m py_compile src/*.py tests/test_smoke.py
+          python -m py_compile src/*.py tests/*.py
 
-      - name: Run smoke tests
+      - name: Run unit, negative, E2E, and parity tests
         run: |
-          pytest -q tests/test_smoke.py
+          pytest -v tests/
 
       - name: Verify Audit-Runs-LAST SHA-256 lock
         run: |
-          if [ -f src/reconcile_numbers.py ]; then
-            python src/reconcile_numbers.py --verify-lock
-          else
-            echo "Skeleton stage: src/reconcile_numbers.py not yet added; skipping lock check."
-          fi
+          python src/reconcile_numbers.py --verify-lock
